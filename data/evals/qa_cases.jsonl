@@ -1,0 +1,12 @@
+{"question": "差异蛋白表里的 Ratio 和 P value 怎么用？", "source": "interpretation/", "section": "差异蛋白表"}
+{"question": "GSEA 结果里 NES 为负说明什么？", "source": "interpretation/", "section": "GSEA"}
+{"question": "CIBERSORT 的结果怎么解读？", "source": "interpretation/", "section": "CIBERSORT"}
+{"question": "PCA 图上样本分不开可能是什么原因？", "source": "interpretation/", "section": "PCA"}
+{"question": "跑差异分析最少需要几个重复？", "source": "platform/", "section": "重复"}
+{"question": "云平台上怎么上传输入数据？", "source": "platform/", "section": "平台整体流程"}
+{"question": "差异分析需要哪些输入文件？", "source": "platform/", "section": "输入文件"}
+{"question": "平台有哪些分析模块？", "source": "platform/", "section": "模块"}
+{"question": "差异蛋白很少怎么办？", "source": "interpretation/", "section": "差异蛋白很少"}
+{"question": "FDR 和 P value 有什么区别？", "source": "interpretation/", "section": "FDR"}
+{"question": "任务运行失败常见原因？", "source": "platform/", "section": "运行失败"}
+{"question": "富集的 Fold enrichment 怎么理解？", "source": "interpretation/", "section": "富集"}

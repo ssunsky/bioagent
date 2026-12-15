@@ -1,0 +1,10 @@
+{"query": "我有 TMT 定量表，想做差异分析并出火山图", "expected": ["diff_statistics"]}
+{"query": "差异蛋白想做 GO 和 KEGG 富集，出气泡图", "expected": ["Enrich"]}
+{"query": "想估计样本里的免疫细胞比例", "expected": ["CIBERSORT"]}
+{"query": "有表达矩阵和随访数据，想做 KM 曲线和 Cox", "expected": ["survival"]}
+{"query": "想做 GSEA 看 NES 和 leading edge", "expected": ["GSEA"]}
+{"query": "蛋白列表想做 PPI 互作网络", "expected": ["PPI"]}
+{"query": "想给蛋白做 GO/KEGG 功能注释", "expected": ["functional_annotation"]}
+{"query": "下机数据先做质控、鉴定和定量", "expected": ["pre_analysis"]}
+{"query": "想做转录因子活性分析", "expected": ["TF_Activity"]}
+{"query": "修饰位点想做药物靶点分析", "expected": ["PTMdrugs"]}

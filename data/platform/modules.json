@@ -1,0 +1,142 @@
+[
+  {
+    "name": "pre_analysis",
+    "title": "初分析",
+    "category": "初分析",
+    "description": "下机数据质控、鉴定与定量基础结果",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组", "单细胞"],
+    "inputs": ["MS 下机数据", "样本分组"],
+    "outputs": ["QC 报告", "鉴定/定量表"],
+    "keywords": ["初分析", "质控", "鉴定", "定量", "QC", "下机数据"]
+  },
+  {
+    "name": "diff_statistics",
+    "title": "差异统计",
+    "category": "标准分析",
+    "description": "差异统计：FC、P value、FDR、火山图、热图、聚类",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
+    "inputs": ["MS 定量表", "分组文件"],
+    "outputs": ["差异表", "火山图", "热图", "统计摘要"],
+    "keywords": ["差异", "差异蛋白", "FC", "fold change", "P value", "FDR", "火山图", "热图", "比较"]
+  },
+  {
+    "name": "functional_annotation",
+    "title": "功能注释",
+    "category": "标准分析",
+    "description": "GO、KEGG、COG、Subcellular、Domain、Reactome、TF、WikiPathways 等功能注释",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
+    "inputs": ["蛋白列表 / MS 表", "注释库"],
+    "outputs": ["注释表", "注释统计"],
+    "keywords": ["功能注释", "GO", "KEGG", "COG", "Reactome", "亚细胞", "domain", "注释"]
+  },
+  {
+    "name": "functional_classification",
+    "title": "功能分类",
+    "category": "标准分析",
+    "description": "功能分类统计与图表",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
+    "inputs": ["注释表"],
+    "outputs": ["分类统计表", "分类图"],
+    "keywords": ["功能分类", "分类", "COG", "GO 分类", "统计图"]
+  },
+  {
+    "name": "PPI",
+    "title": "蛋白互作网络",
+    "category": "标准分析",
+    "description": "蛋白互作网络分析；支持鉴定蛋白、差异蛋白、自定义列表",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
+    "inputs": ["蛋白列表 / 差异表", "注释库"],
+    "outputs": ["PPI 网络图", "hub 蛋白表"],
+    "keywords": ["PPI", "互作", "蛋白互作", "网络", "hub", "string"]
+  },
+  {
+    "name": "repeat_analysis",
+    "title": "重复序列分析",
+    "category": "标准分析",
+    "description": "重复序列 / 低复杂度区域分析",
+    "tech_types": ["蛋白组", "宏蛋白组"],
+    "inputs": ["蛋白序列 / 鉴定表"],
+    "outputs": ["重复序列统计", "结果表"],
+    "keywords": ["重复序列", "低复杂度", "repeat", "repeat_analysis"]
+  },
+  {
+    "name": "Enrich",
+    "title": "富集分析",
+    "category": "个性化",
+    "description": "GO / KEGG / Reactome 等富集分析与气泡图",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
+    "inputs": ["差异表 / 蛋白列表", "注释库", "背景"],
+    "outputs": ["富集表", "气泡图", "柱状图"],
+    "keywords": ["富集", "enrich", "GO", "KEGG", "Reactome", "通路", "pathway", "气泡图"]
+  },
+  {
+    "name": "GSEA",
+    "title": "GSEA",
+    "category": "个性化",
+    "description": "基因集富集分析：NES、FDR、leading edge",
+    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "转录组"],
+    "inputs": ["表达/定量矩阵", "分组文件", "基因集"],
+    "outputs": ["GSEA 表", "富集曲线", "NES/FDR"],
+    "keywords": ["GSEA", "基因集", "NES", "leading edge", "通路富集", "富集分数"]
+  },
+  {
+    "name": "ssGSEA",
+    "title": "ssGSEA",
+    "category": "个性化",
+    "description": "单样本基因集富集分析",
+    "tech_types": ["TMT", "DIA", "Label-free", "转录组"],
+    "inputs": ["表达/定量矩阵", "基因集"],
+    "outputs": ["ssGSEA 得分表", "热图"],
+    "keywords": ["ssGSEA", "单样本", "基因集", "富集得分"]
+  },
+  {
+    "name": "CIBERSORT",
+    "title": "CIBERSORT 免疫浸润",
+    "category": "个性化",
+    "description": "免疫细胞相对比例估计",
+    "tech_types": ["TMT", "DIA", "Label-free", "转录组"],
+    "inputs": ["表达矩阵", "参考矩阵 LM22"],
+    "outputs": ["免疫细胞比例表", "堆叠图"],
+    "keywords": ["CIBERSORT", "免疫浸润", "免疫细胞", "LM22", "浸润"]
+  },
+  {
+    "name": "survival",
+    "title": "生存分析",
+    "category": "个性化",
+    "description": "生存分析：KM 曲线、Cox 等",
+    "tech_types": ["临床队列", "转录组", "蛋白组"],
+    "inputs": ["表达/定量表", "临床随访表"],
+    "outputs": ["KM 曲线", "Cox 结果表", "森林图"],
+    "keywords": ["生存", "survival", "KM", "Cox", "预后", "随访"]
+  },
+  {
+    "name": "TF_Activity",
+    "title": "转录因子活性",
+    "category": "个性化",
+    "description": "转录因子活性分析",
+    "tech_types": ["转录组", "蛋白组", "修饰组"],
+    "inputs": ["表达/定量表", "TF 参考"],
+    "outputs": ["TF 活性表", "热图"],
+    "keywords": ["TF", "转录因子", "活性", "TF_Activity", "调控"]
+  },
+  {
+    "name": "PTMdrugs",
+    "title": "修饰药物/靶点",
+    "category": "个性化",
+    "description": "修饰相关药物 / 靶点分析",
+    "tech_types": ["PTM", "修饰组"],
+    "inputs": ["修饰位点表"],
+    "outputs": ["药物/靶点表", "网络图"],
+    "keywords": ["修饰", "药物", "靶点", "PTMdrugs", "激酶"]
+  },
+  {
+    "name": "TPP",
+    "title": "热蛋白组分析",
+    "category": "个性化",
+    "description": "热蛋白组分析（TPP）",
+    "tech_types": ["TPP", "蛋白组"],
+    "inputs": ["热蛋白组数据", "分组"],
+    "outputs": ["TPP 结果表", "曲线图"],
+    "keywords": ["TPP", "热蛋白组", "thermal", "熔解曲线"]
+  }
+]

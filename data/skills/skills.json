@@ -1,0 +1,47 @@
+[
+  {
+    "name": "proteomics-diff-analysis",
+    "title": "蛋白组差异分析",
+    "domain": "proteomics",
+    "version": "0.1.0",
+    "status": "ready",
+    "description": "对 MS 定量表做差异统计：校验输入、FC、p/FDR、火山图/热图，输出结果包。",
+    "inputs": ["MS 定量表", "分组文件"],
+    "outputs": ["差异表", "火山图", "热图", "报告"],
+    "tests": [
+      {"name": "E1 两组各 3 重复", "status": "manual", "note": "需要真实/合成 MS 表"},
+      {"name": "E2 两组各 2 重复", "status": "manual", "note": "应提示重复不足"},
+      {"name": "E3 分组文件缺样本", "status": "manual", "note": "应报错并列出缺失样本"}
+    ]
+  },
+  {
+    "name": "result-reading",
+    "title": "结果解读",
+    "domain": "interpretation",
+    "version": "0.1.0",
+    "status": "ready",
+    "description": "解释结果表/图/参数含义，带文档引用；文档未覆盖时拒答并建议转人工。",
+    "inputs": ["问题", "结果表/图（可选）"],
+    "outputs": ["带引用的解释"],
+    "tests": [
+      {"name": "Q1 差异表 Ratio/P 值", "status": "ready", "note": "可由知识问答链路验证"},
+      {"name": "Q2 GSEA NES 为负", "status": "ready", "note": "可由知识问答链路验证"}
+    ]
+  },
+  {
+    "name": "module-recommendation",
+    "title": "分析模块推荐",
+    "domain": "recommendation",
+    "version": "0.1.0",
+    "status": "ready",
+    "description": "根据技术类型、输入文件与目标产出，从模块目录中推荐合适的分析模块并说明理由。",
+    "inputs": ["自然语言需求", "技术类型（可选）"],
+    "outputs": ["推荐模块", "理由", "参数建议"],
+    "tests": [
+      {"name": "T1 TMT 差异蛋白 + 火山图", "query": "我有 TMT 定量表，想做差异分析并出火山图", "expected": "diff_statistics"},
+      {"name": "T2 差异蛋白做通路富集", "query": "差异蛋白想做 GO 和 KEGG 富集，出气泡图", "expected": "Enrich"},
+      {"name": "T3 免疫细胞浸润", "query": "想估计样本里的免疫细胞比例", "expected": "CIBERSORT"},
+      {"name": "T4 生存分析", "query": "有表达矩阵和随访数据，想做 KM 曲线和 Cox", "expected": "survival"}
+    ]
+  }
+]
