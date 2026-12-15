@@ -8,3 +8,33 @@
 {"query": "下机数据先做质控、鉴定和定量", "expected": ["pre_analysis"]}
 {"query": "想做转录因子活性分析", "expected": ["TF_Activity"]}
 {"query": "修饰位点想做药物靶点分析", "expected": ["PTMdrugs"]}
+{"query": "蛋白想做可药性分析，找潜在药物靶点", "expected": ["Druggability"]}
+{"query": "有 MS 表和分组，想做激酶活性分析", "expected": ["Kinase_Analysis"]}
+{"query": "想用蛋白表达数据训练分类模型，做 ROC 和特征筛选", "expected": ["MachineLearning"]}
+{"query": "想模拟蛋白修饰后的分子动力学，看 RMSD/RMSF", "expected": ["Molecular_Dynamics"]}
+{"query": "想做分子分型，用一致性聚类找亚型", "expected": ["Molecular_Subtype"]}
+{"query": "想循环查找最优分型数量", "expected": ["Molecular_Subtype_CCP"]}
+{"query": "有蛋白和转录组数据，想做 PTR 分析", "expected": ["PTR"]}
+{"query": "想做蛋白和转录组的关联分析", "expected": ["transcript_cross"]}
+{"query": "想做转录组和代谢组关联分析", "expected": ["transmeta_cross"]}
+{"query": "有蛋白和代谢组数据，想做关联分析", "expected": ["metabolite_cross"]}
+{"query": "数据有缺失值，想做缺失值填充", "expected": ["imputation"]}
+{"query": "想做定量质量分类 Q 分类", "expected": ["Q_classification"]}
+{"query": "想做重复序列/低复杂度区域分析", "expected": ["repeat_analysis"]}
+{"query": "热蛋白组 TPP 数据想做熔解曲线分析", "expected": ["TPP"]}
+{"query": "多个基因列表想做 Venn 和 UpSet 重叠分析", "expected": ["Overlap_Analysis"]}
+{"query": "想做配对样本 t 检验", "expected": ["pairedT"]}
+{"query": "想做 WGCNA 共表达网络", "expected": ["WGCNA"]}
+{"query": "想做分泌蛋白分析", "expected": ["Secreted"]}
+{"query": "想做二级结构预测", "expected": ["secondary_structure"]}
+{"query": "想做 motif 序列 logo 分析", "expected": ["icelogo"]}
+{"query": "想做三线表", "expected": ["three_line_table"]}
+{"query": "想做火山图绘制", "expected": ["volcano_plot"]}
+{"query": "想做 GSEA 可视化", "expected": ["GseaVis"]}
+{"query": "想做蛋白互作网络 PPI", "expected": ["PPI"]}
+{"query": "想做保守性分析", "expected": ["conserved"]}
+{"query": "想做 TF 调控分析", "expected": ["TF_Analysis"]}
+{"query": "想做基因集富集分析 GSEA", "expected": ["GSEA"]}
+{"query": "想做 HumanBase 组织网络分析", "expected": ["Humanbase"]}
+{"query": "想做 MapMan 通路可视化", "expected": ["MapMan"]}
+{"query": "想做 MultiOmics 多组学可视化", "expected": ["MultiOmicsViz"]}

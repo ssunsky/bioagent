@@ -2,11 +2,11 @@
 
 > 本文档根据 `D:\AI\task\demo_1207_findwork\mode` 重新整理。
 > 实际目录为：`mode/初分析、标准分析/`（初分析 + 标准分析 11 个模块）与 `mode/个性化/`（个性化算法/小工具 40 个模块）。
-> 已根据模块 README/说明整理出 51 个模块目录，并复制部分 README 到 `data/corpus/modules/` 做知识库。
+> 已根据模块 README/说明整理出 52 个模块目录，并复制部分 README 到 `data/corpus/modules/` 做知识库。
 
 ## 一、已从 mode 中提取并接入 BioAgent 的内容
 
-### 1. 模块目录（已写入 `data/platform/modules.json`，共 51 个）
+### 1. 模块目录（已写入 `data/platform/modules.json`，共 52 个）
 
 **初分析（4）**
 - `pre_analysis`：质控、鉴定、定量基础结果
@@ -23,7 +23,7 @@
 - `repeat_analysis`：重复序列 / 低复杂度区域分析
 - `std_Rplot`：标准分析图表（LQPe、Mfuzz、ssGSEA、STY、tissue 等）
 
-**个性化（40）**
+**个性化（41）**
 - 富集/通路：`Enrich`、`GSEA`、`GseaVis`、`ssGSEA`、`MapMan`、`causalPath`、`Humanbase`
 - 免疫/生存/分型：`CIBERSORT`、`survival`、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`Unsupervised_Clustering`
 - 修饰/激酶/结构：`PTMdrugs`、`PTR`、`Kinase_Analysis`、`conserved`、`icelogo`、`secondary_structure`、`secondary_structure_boxplot`、`drawProteins`、`Secreted`、`Druggability`
@@ -38,7 +38,7 @@
 
 `pre_analysis`（docx）、`pipeline_quant`、`diff_statistics`、`functional_annotation`、`functional_classification`、`PPI`、`Q_classification`、`repeat_analysis`、`Enrich`、`GSEA`、`survival`、`TF_Activity`、`Druggability`、`Kinase_Analysis`、`MachineLearning`、`Molecular_Dynamics`（T1.md）、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`PTR`、`WGCNA`、`transcript_cross`、`metabolite_cross`、`imputation`、`StatisticalTest`、`Overlap_Analysis`、`Secreted`、`TPP` 等。
 
-入库结果：169 个 chunk；QA 12/12、模块推荐 10/10、module-recommendation Skill 测试 4/4。
+入库结果：189 个 chunk；QA 31/31、模块推荐 40/40、module-recommendation 16/16、result-reading 16/16。
 
 ## 二、还需要你确认 / 提供的数据
 
@@ -55,11 +55,11 @@
 3. **真实客户问答集（30–50 条，脱敏）**
    - 问题 + 期望答案要点 + 应引用的模块文档/章节；用于 QA 评测。
 4. **模块推荐测试集（20 条）**
-   - 客户自然语言需求 → 期望推荐模块；目前只有 10 条示例。
+   - 客户自然语言需求 → 期望推荐模块；目前已有 40 条示例。
 5. **Skill 测试用例**
    - `proteomics-diff-analysis`：2–3 组合成/脱敏 MS 表 + 分组文件 + 期望结果；
    - `result-reading`：10 条问题 + 期望引用；
-   - 目前 `module-recommendation` 已能真实跑 4 条用例，另外两个 Skill 需要真实数据。
+   - 目前 `module-recommendation`（16 条）与 `result-reading`（16 条）已能真实跑用例，`proteomics-diff-analysis` 需要真实/合成 MS 表。
 
 ### P1（强烈建议）
 

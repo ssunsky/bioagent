@@ -5,8 +5,8 @@
 ## 功能
 
 - **知识问答**：解析模块 README、SOP、结果模板与平台手册，回答平台操作、参数含义、结果解读；带引用，资料未覆盖时拒答并建议转人工。
-- **分析模块推荐**：PostgreSQL/JSON 模块目录（输入格式、参数、输出、适用技术类型）+ 关键词/技术类型/输入输出打分，推荐 Top-3 模块并说明理由。
-- **Skill 管理与测试**：Skill 注册表（proteomics-diff-analysis、result-reading、module-recommendation）；`module-recommendation` 可真实跑测试用例，其余 Skill 预留真实数据执行。
+- **分析模块推荐**：PostgreSQL/JSON 52 个模块的目录（输入格式、参数、输出、适用技术类型）+ 关键词/技术类型/输入输出打分，推荐 Top-3 模块并说明理由。
+- **Skill 管理与测试**：Skill 注册表（proteomics-diff-analysis、result-reading、module-recommendation）；`module-recommendation` 与 `result-reading` 可真实跑测试用例，`proteomics-diff-analysis` 预留真实/合成 MS 表执行。
 - **Agent 路由**：轻量状态机把问题路由到「知识问答 / 模块推荐 / Skill 评测」，当前纯 Python 实现，后续可替换为 LangGraph 图。
 
 ## 架构一览
@@ -88,13 +88,13 @@ python scripts/eval.py
 
 ```text
 === QA retrieval ===
-cases: 12 | hit@1: 12/12 | hit@3: 12/12 | MRR: 1.000
+cases: 31 | hit@1: 31/31 | hit@3: 31/31 | MRR: 1.000
 === Module recommendation ===
-cases: 10 | hit@1: 10/10 | hit@3: 10/10
+cases: 40 | hit@1: 40/40 | hit@3: 40/40
 === Skill tests ===
-module-recommendation: 4/4 passed
-proteomics-diff-analysis: 0/3 passed（需真实数据）
-result-reading: 0/2 passed（需真实数据）
+module-recommendation: 16/16 passed
+result-reading: 16/16 passed
+proteomics-diff-analysis: 0/6 passed（需真实/合成 MS 表）
 ```
 
 ## 测试

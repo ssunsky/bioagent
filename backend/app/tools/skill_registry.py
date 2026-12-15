@@ -40,6 +40,20 @@ def run_skill_tests(name: str) -> dict | None:
             })
             if ok:
                 passed += 1
+        elif name == "result-reading" and case.get("query"):
+            from app.rag.retriever import retrieve
+
+            ctx = retrieve(case["query"], top_k=3)
+            actual = ctx[0]["section"] if ctx else ""
+            ok = bool(actual) and case.get("expected_section", "").lower() in actual.lower()
+            results.append({
+                "name": case["name"],
+                "status": "passed" if ok else "failed",
+                "expected": case.get("expected_section"),
+                "actual": actual,
+            })
+            if ok:
+                passed += 1
         else:
             status = case.get("status", "manual")
             results.append({

@@ -10,3 +10,22 @@
 {"question": "FDR 和 P value 有什么区别？", "source": "interpretation/", "section": "FDR"}
 {"question": "任务运行失败常见原因？", "source": "platform/", "section": "运行失败"}
 {"question": "富集的 Fold enrichment 怎么理解？", "source": "interpretation/", "section": "富集"}
+{"question": "Druggability 可药性结果怎么看？", "source": "interpretation/", "section": "Druggability"}
+{"question": "激酶活性结果怎么解读？", "source": "interpretation/", "section": "Kinase_Analysis"}
+{"question": "分子动力学 RMSD 和 RMSF 怎么解释？", "source": "interpretation/", "section": "Molecular_Dynamics"}
+{"question": "WGCNA 模块和临床特征相关性怎么看？", "source": "interpretation/", "section": "WGCNA"}
+{"question": "分子分型结果怎么选 K？", "source": "interpretation/", "section": "Molecular_Subtype 分子分型"}
+{"question": "PTR 结果怎么解读？", "source": "interpretation/", "section": "PTR"}
+{"question": "转录组-蛋白组关联分析结果怎么看？", "source": "interpretation/", "section": "transcript_cross"}
+{"question": "缺失值填充结果怎么评估？", "source": "interpretation/", "section": "imputation"}
+{"question": "Q 分类结果怎么看？", "source": "interpretation/", "section": "Q_classification"}
+{"question": "热蛋白组 TPP 结果怎么解读？", "source": "interpretation/", "section": "TPP"}
+{"question": "Venn 和 UpSet 重叠分析怎么看？", "source": "interpretation/", "section": "Overlap_Analysis"}
+{"question": "机器学习 ROC 和特征重要性怎么看？", "source": "interpretation/", "section": "MachineLearning"}
+{"question": "重复序列分析结果怎么看？", "source": "interpretation/", "section": "repeat_analysis"}
+{"question": "分泌蛋白分析结果怎么解读？", "source": "interpretation/", "section": "Secreted"}
+{"question": "代谢组和蛋白组关联分析结果怎么看？", "source": "interpretation/", "section": "metabolite_cross"}
+{"question": "统计检验结果里 CV 和 P value 怎么用？", "source": "interpretation/", "section": "StatisticalTest"}
+{"question": "最优分型 CCP 结果怎么解读？", "source": "interpretation/", "section": "Molecular_Subtype_CCP"}
+{"question": "无监督聚类结果怎么解读？", "source": "interpretation/", "section": "Unsupervised_Clustering"}
+{"question": "转录组-代谢组关联结果怎么看？", "source": "interpretation/", "section": "transmeta_cross"}
