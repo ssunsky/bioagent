@@ -1,57 +1,85 @@
-# 数据需求清单
+# 数据需求清单（结合 mode 文件夹重新分析）
 
-> 当前 `data/` 里已有示例数据（模块目录、Skill 注册表、FAQ、部分 mode README、QA/推荐评测集）。
-> 要把项目从“演示”推进到“可面试展示 + 可真实使用”，需要以下数据；按优先级排列。
+> 本文档根据 `D:\AI\task\demo_1207_findwork\mode` 重新整理。
+> 实际目录为：`mode/初分析、标准分析/`（初分析 + 标准分析 11 个模块）与 `mode/个性化/`（个性化算法/小工具 40 个模块）。
+> 已根据模块 README/说明整理出 51 个模块目录，并复制部分 README 到 `data/corpus/modules/` 做知识库。
 
-## P0（必须）
+## 一、已从 mode 中提取并接入 BioAgent 的内容
 
-1. **模块目录校准**
-   - 每个模块：名称、中文名、分类（初分析/标准分析/个性化）、适用技术类型（TMT/DIA/Label-free/PTM/单细胞/宏蛋白组等）、输入文件、输出结果、关键参数、常见别名。
-   - 现有 `data/platform/modules.json` 是示例版，需要按公司云平台真实模块核对。
+### 1. 模块目录（已写入 `data/platform/modules.json`，共 51 个）
 
-2. **模块文档 / SOP**
-   - 每个模块的 README、参数说明、输入输出字段、常见报错。
-   - 可脱敏后放入 `data/corpus/modules/`；mode 的 readme 已有一部分。
+**初分析（4）**
+- `pre_analysis`：质控、鉴定、定量基础结果
+- `pipeline_ident`：定性分析流程
+- `pipeline_quant`：定量分析流程（简易/完整报告）
+- `pre_Rplot`：初分析图表
 
-3. **真实客户问答集（用于评测）**
-   - 30–50 条：问题、期望答案要点、应该引用的文档/章节。
-   - 脱敏后放 `data/evals/qa_cases.jsonl`，用于计算 hit@1 / 引用正确率。
+**标准分析（7）**
+- `diff_statistics`：差异统计（FC、P value、FDR、火山图、热图、聚类）
+- `functional_annotation`：GO / KEGG / COG / Subcellular / Domain / Reactome / TF / WikiPathways 等注释
+- `functional_classification`：功能分类统计与图表
+- `PPI`：蛋白互作网络（鉴定/差异/自定义列表）
+- `Q_classification`：按 Ratio/P/CV 做定量质量分类
+- `repeat_analysis`：重复序列 / 低复杂度区域分析
+- `std_Rplot`：标准分析图表（LQPe、Mfuzz、ssGSEA、STY、tissue 等）
 
-4. **模块推荐测试集**
-   - 20 条：用户自然语言需求 → 期望推荐模块（可多个）。
-   - 放 `data/evals/recommend_cases.jsonl`；现有 10 条示例。
+**个性化（40）**
+- 富集/通路：`Enrich`、`GSEA`、`GseaVis`、`ssGSEA`、`MapMan`、`causalPath`、`Humanbase`
+- 免疫/生存/分型：`CIBERSORT`、`survival`、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`Unsupervised_Clustering`
+- 修饰/激酶/结构：`PTMdrugs`、`PTR`、`Kinase_Analysis`、`conserved`、`icelogo`、`secondary_structure`、`secondary_structure_boxplot`、`drawProteins`、`Secreted`、`Druggability`
+- 转录/代谢/多组学：`transcript_cross`、`transmeta_cross`、`metabolite_cross`、`MultiOmicsViz`
+- 统计/预处理：`diff_test`、`pairedT`、`StatisticalTest`、`imputation`、`GroupFileConvert`、`Overlap_Analysis`、`volcano_plot`、`three_line_table`
+- 机器学习/动力学/网络：`MachineLearning`、`Molecular_Dynamics`、`WGCNA`、`PPI`（个性化）
+- 其他：`TPP`、`TF_Activity`、`TF_Analysis`
 
-## P1（强烈建议）
+### 2. 已接入的模块说明
 
-5. **结果模板 / 报告样例**
-   - 差异表、富集表、GSEA、CIBERSORT、PPI、QC 报告等字段说明（可只给表头和字段含义，不要客户原始数据）。
+已复制以下模块 README / 说明到 `data/corpus/modules/`（本地，已 gitignore）：
 
-6. **平台操作 FAQ / 错误码**
-   - 登录、选模块、上传、参数、任务失败、下载结果等常见问题。
-   - 已有一份示例 `data/corpus/platform/cloud_platform_faq.md`，需要真实版。
+`pre_analysis`（docx）、`pipeline_quant`、`diff_statistics`、`functional_annotation`、`functional_classification`、`PPI`、`Q_classification`、`repeat_analysis`、`Enrich`、`GSEA`、`survival`、`TF_Activity`、`Druggability`、`Kinase_Analysis`、`MachineLearning`、`Molecular_Dynamics`（T1.md）、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`PTR`、`WGCNA`、`transcript_cross`、`metabolite_cross`、`imputation`、`StatisticalTest`、`Overlap_Analysis`、`Secreted`、`TPP` 等。
 
-7. **Skill 测试用例**
-   - `proteomics-diff-analysis`：2–3 个合成/脱敏 MS 表 + 分组文件 + 期望输出（差异蛋白数、阈值、图表）。
-   - `result-reading`：10 条问题 + 期望引用。
-   - 放 `data/evals/` 或 `skills/<skill>/evals/`。
+入库结果：169 个 chunk；QA 12/12、模块推荐 10/10、module-recommendation Skill 测试 4/4。
 
-8. **邮件/建库需求样本（给 qwen 语义解析评测）**
-   - 你已有的 `bio-db-platform/emails/` 里是真实建库需求邮件（脱敏后可做 50–100 条标注：样本数、物种、组别/重复、技术类型、修饰类型、加急、项目号）。
-   - 用于评估规则 vs qwen2.5-7B 的字段抽取准确率。
+## 二、还需要你确认 / 提供的数据
 
-## P2（可选，提升展示效果）
+### P0（必须）
 
-9. **脱敏结果文件**
-   - 1–2 份 Excel/CSV（差异表、富集表） + 字段含义，用于演示“上传结果 → 解读”。
+1. **平台模块 ↔ mode 目录映射**
+   - 云平台上展示的模块名、模块 ID、是否对客户开放（哪些是内部算法）。
+   - “个性化”目录是否就等于你说的“个性化算法_小工具”；是否需要拆成“个性化算法”和“小工具”两类。
+2. **每个模块的输入 / 输出 / 参数**
+   - 输入文件（MS 表列名、repeat_list/group 格式、注释库版本）；
+   - 必填/可选参数与默认值；
+   - 输出文件（表格、图、报告）及字段含义。
+   - 目前多来自 README，部分 README 只有内部路径或缺失说明（如 CIBERSORT、survival、GseaVis、PTMdrugs、transmeta_cross、Unsupervised_Clustering 等无 readme）。
+3. **真实客户问答集（30–50 条，脱敏）**
+   - 问题 + 期望答案要点 + 应引用的模块文档/章节；用于 QA 评测。
+4. **模块推荐测试集（20 条）**
+   - 客户自然语言需求 → 期望推荐模块；目前只有 10 条示例。
+5. **Skill 测试用例**
+   - `proteomics-diff-analysis`：2–3 组合成/脱敏 MS 表 + 分组文件 + 期望结果；
+   - `result-reading`：10 条问题 + 期望引用；
+   - 目前 `module-recommendation` 已能真实跑 4 条用例，另外两个 Skill 需要真实数据。
 
-10. **公司/平台介绍与业务规则**
-    - 云平台模块权限、交付流程、命名规范等，用于客服问答。
+### P1（强烈建议）
 
-11. **公开可用的数据**
-    - 如果仓库要公开：用 GEO / PRIDE 公开数据集或合成数据替代公司数据。
+6. **mode 里的示例/测试数据**
+   - 各模块下已有 `Test` / `TestData` / `demo` / `example` 目录（例如 `diff_statistics/test`、`Druggability/protein_list.txt`、`Molecular_Dynamics/T1.md`、`WGCNA`、`transcript_cross/example`、`metabolite_cross/demo` 等）。
+   - 需要你确认哪些可以脱敏后用于评测/演示；或者我基于字段格式生成合成数据。
+7. **结果模板 / 报告字段说明**
+   - 差异表、富集表、GSEA、CIBERSORT、PPI、分子分型、WGCNA、代谢组关联等输出表头与字段含义。
+8. **平台操作 FAQ / 错误码**
+   - 登录、选模块、上传、参数、任务失败、下载结果等；现有示例 FAQ 需要真实版校准。
+9. **建库邮件字段标注（50–100 封）**
+   - 给 qwen / DeepSeek 语义解析做字段级评测：项目号、物种、样本数、分组/重复、技术类型、修饰、加急、合并建库等。
 
-## 需要注意
+### P2（可选）
 
-- 公司文档、客户数据、真实邮件不要直接放进公开 GitHub 仓库；公开版只用示例/合成/脱敏数据。
-- 评测集要先定“问题 + 期望答案/引用/模块”，否则无法量化效果。
-- 给 qwen 语义解析做评测时，至少准备 50–100 封带字段标注的邮件，按字段算准确率（样本数、物种、分组、重复数、技术类型、修饰、加急、项目号）。
+10. **脱敏结果文件**（Excel/CSV + 字段含义）用于“上传结果 → 解读”演示。
+11. **公开可用的数据**：若仓库公开，用 GEO/PRIDE 公开数据或合成数据替换公司数据。
+
+## 三、数据使用边界
+
+- `mode/` 是前公司专有算法库：README/示例/测试数据只放在本地 `data/corpus/` 或本地评测，**不要提交到公开 GitHub**。
+- 公开仓库（`https://github.com/ssunsky/bioagent`）只保留示例/合成数据；真实客户问答、邮件、结果表需要脱敏并私有保存。
+- 建议为每个模块建立「输入样例 + 输出样例 + 参数表 + 常见错误」四件套，既可用于知识库，也可用于 Skill 测试。

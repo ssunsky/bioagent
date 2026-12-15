@@ -1,4 +1,4 @@
-# BioAgent Frontend
+# 生信 Agent 与科研问答系统 前端
 
 Next.js 15 + TypeScript + Tailwind 的问答界面。
 

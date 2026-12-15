@@ -9,7 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]  # bioagent/
 class Settings(BaseSettings):
     """应用配置，全部通过环境变量或 .env 覆盖。"""
 
-    app_name: str = "BioAgent"
+    app_name: str = "生信 Agent 与科研问答系统"
     api_prefix: str = "/api"
     environment: str = "dev"
 
@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     s3_access_key: str = "minio"
     s3_secret_key: str = "minio12345"
     s3_bucket: str = "bioagent"
+
+    deepseek_api_key: str | None = None
+    deepseek_base_url: str = "https://api.deepseek.com"
+    deepseek_model: str = "deepseek-flash"
 
     anthropic_api_key: str | None = None
     anthropic_auth_token: str | None = None

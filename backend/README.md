@@ -1,4 +1,4 @@
-# BioAgent Backend
+# 生信 Agent 与科研问答系统 后端
 
 FastAPI + LangGraph + RAG 的后端骨架。
 

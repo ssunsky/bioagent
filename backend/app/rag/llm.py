@@ -1,4 +1,4 @@
-"""LLM 生成：优先走 Anthropic API，未配置或调用失败时退回抽取式回答。"""
+"""LLM 生成：优先走 DeepSeek API，其次 Anthropic API，未配置或失败时退回抽取式回答。"""
 
 import re
 
@@ -6,7 +6,7 @@ import httpx
 
 from app.core.config import settings
 
-SYSTEM_PROMPT = """你是某生物科技公司的生信云平台客服助手。
+SYSTEM_PROMPT = """你是「生信 Agent 与科研问答系统」的科研问答助手。
 你的回答必须只基于用户提供的<资料>，不得编造参数、阈值、数据库名称或结论。
 回答结构：
 1. 直接结论
@@ -79,6 +79,29 @@ def _anthropic_url(base: str) -> str:
     return base + ("/messages" if base.endswith("/v1") else "/v1/messages")
 
 
+def _call_deepseek(question: str, contexts: list[dict]) -> str:
+    base = settings.deepseek_base_url.rstrip("/")
+    url = base + ("/chat/completions" if base.endswith("/v1") else "/v1/chat/completions")
+    headers = {
+        "Authorization": f"Bearer {settings.deepseek_api_key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": settings.deepseek_model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": build_prompt(question, contexts)},
+        ],
+        "temperature": 0.2,
+        "max_tokens": 900,
+    }
+    with httpx.Client(timeout=60) as client:
+        resp = client.post(url, headers=headers, json=payload)
+        resp.raise_for_status()
+        data = resp.json()
+    return data["choices"][0]["message"]["content"]
+
+
 def _call_anthropic(question: str, contexts: list[dict]) -> str:
     base = settings.anthropic_base_url
     headers = {"content-type": "application/json", "anthropic-version": "2023-06-01"}
@@ -105,6 +128,11 @@ def _call_anthropic(question: str, contexts: list[dict]) -> str:
 def generate_answer(question: str, contexts: list[dict]) -> str:
     if not contexts:
         return extractive_answer(question, contexts)
+    try:
+        if settings.deepseek_api_key:
+            return _call_deepseek(question, contexts)
+    except Exception as exc:  # 网络/额度/网关异常时降级，不暴露密钥
+        print(f"[llm] deepseek failed, try fallback: {exc}")
     try:
         if settings.anthropic_base_url and (
             settings.anthropic_api_key or settings.anthropic_auth_token

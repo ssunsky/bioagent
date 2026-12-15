@@ -10,4 +10,4 @@ def test_health() -> None:
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["app"] == "BioAgent"
+    assert body["app"] == "生信 Agent 与科研问答系统"

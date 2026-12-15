@@ -1,4 +1,4 @@
-# BioAgent Platform
+# 生信 Agent 与科研问答系统
 
 面向生物医药 / 蛋白组学场景的 **生信智能客服与 Agent/Skill 系统**：知识库问答 + 分析模块推荐 + Skill 评测。
 

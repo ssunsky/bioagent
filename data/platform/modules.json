@@ -1,142 +1,1309 @@
 [
   {
+    "name": "pipeline_ident",
+    "title": "定性分析流程",
+    "category": "初分析",
+    "description": "蛋白/修饰位点定性分析流程",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "MS 下机数据"
+    ],
+    "outputs": [
+      "鉴定表",
+      "蛋白列表"
+    ],
+    "keywords": [
+      "定性",
+      "ident",
+      "鉴定流程",
+      "定性分析"
+    ]
+  },
+  {
+    "name": "pipeline_quant",
+    "title": "定量分析流程",
+    "category": "初分析",
+    "description": "蛋白/修饰位点定量分析流程（含简易/完整报告）",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "MS 下机数据/定量表",
+      "config"
+    ],
+    "outputs": [
+      "定量表",
+      "分析报告"
+    ],
+    "keywords": [
+      "定量",
+      "quant",
+      "定量流程"
+    ]
+  },
+  {
+    "name": "pre_Rplot",
+    "title": "初分析图表",
+    "category": "初分析",
+    "description": "初分析阶段质控/鉴定图表",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "初分析结果"
+    ],
+    "outputs": [
+      "质控图",
+      "鉴定图"
+    ],
+    "keywords": [
+      "初分析图",
+      "质控图",
+      "pre_Rplot"
+    ]
+  },
+  {
     "name": "pre_analysis",
     "title": "初分析",
     "category": "初分析",
     "description": "下机数据质控、鉴定与定量基础结果",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组", "单细胞"],
-    "inputs": ["MS 下机数据", "样本分组"],
-    "outputs": ["QC 报告", "鉴定/定量表"],
-    "keywords": ["初分析", "质控", "鉴定", "定量", "QC", "下机数据"]
-  },
-  {
-    "name": "diff_statistics",
-    "title": "差异统计",
-    "category": "标准分析",
-    "description": "差异统计：FC、P value、FDR、火山图、热图、聚类",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
-    "inputs": ["MS 定量表", "分组文件"],
-    "outputs": ["差异表", "火山图", "热图", "统计摘要"],
-    "keywords": ["差异", "差异蛋白", "FC", "fold change", "P value", "FDR", "火山图", "热图", "比较"]
-  },
-  {
-    "name": "functional_annotation",
-    "title": "功能注释",
-    "category": "标准分析",
-    "description": "GO、KEGG、COG、Subcellular、Domain、Reactome、TF、WikiPathways 等功能注释",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
-    "inputs": ["蛋白列表 / MS 表", "注释库"],
-    "outputs": ["注释表", "注释统计"],
-    "keywords": ["功能注释", "GO", "KEGG", "COG", "Reactome", "亚细胞", "domain", "注释"]
-  },
-  {
-    "name": "functional_classification",
-    "title": "功能分类",
-    "category": "标准分析",
-    "description": "功能分类统计与图表",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
-    "inputs": ["注释表"],
-    "outputs": ["分类统计表", "分类图"],
-    "keywords": ["功能分类", "分类", "COG", "GO 分类", "统计图"]
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组",
+      "单细胞"
+    ],
+    "inputs": [
+      "MS 下机数据",
+      "样本分组"
+    ],
+    "outputs": [
+      "QC 报告",
+      "鉴定/定量表"
+    ],
+    "keywords": [
+      "初分析",
+      "质控",
+      "鉴定",
+      "定量",
+      "QC",
+      "下机数据"
+    ]
   },
   {
     "name": "PPI",
     "title": "蛋白互作网络",
     "category": "标准分析",
     "description": "蛋白互作网络分析；支持鉴定蛋白、差异蛋白、自定义列表",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
-    "inputs": ["蛋白列表 / 差异表", "注释库"],
-    "outputs": ["PPI 网络图", "hub 蛋白表"],
-    "keywords": ["PPI", "互作", "蛋白互作", "网络", "hub", "string"]
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "蛋白列表 / 差异表",
+      "注释库"
+    ],
+    "outputs": [
+      "PPI 网络图",
+      "hub 蛋白表"
+    ],
+    "keywords": [
+      "PPI",
+      "互作",
+      "蛋白互作",
+      "网络",
+      "hub",
+      "string"
+    ]
+  },
+  {
+    "name": "Q_classification",
+    "title": "定量质量分类",
+    "category": "标准分析",
+    "description": "按 Ratio/P/CV 等对定量结果做 Q 分类与质控",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM"
+    ],
+    "inputs": [
+      "MS 表",
+      "重复分组"
+    ],
+    "outputs": [
+      "Q 分类结果",
+      "质控图"
+    ],
+    "keywords": [
+      "Q 分类",
+      "定量质量",
+      "QC",
+      "重复"
+    ]
+  },
+  {
+    "name": "diff_statistics",
+    "title": "差异统计",
+    "category": "标准分析",
+    "description": "差异统计：FC、P value、FDR、火山图、热图、聚类",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "MS 定量表",
+      "分组文件"
+    ],
+    "outputs": [
+      "差异表",
+      "火山图",
+      "热图",
+      "统计摘要"
+    ],
+    "keywords": [
+      "差异",
+      "差异蛋白",
+      "FC",
+      "fold change",
+      "P value",
+      "FDR",
+      "火山图",
+      "热图",
+      "比较"
+    ]
+  },
+  {
+    "name": "functional_annotation",
+    "title": "功能注释",
+    "category": "标准分析",
+    "description": "GO、KEGG、COG、Subcellular、Domain、Reactome、TF、WikiPathways 等功能注释",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "蛋白列表 / MS 表",
+      "注释库"
+    ],
+    "outputs": [
+      "注释表",
+      "注释统计"
+    ],
+    "keywords": [
+      "功能注释",
+      "GO",
+      "KEGG",
+      "COG",
+      "Reactome",
+      "亚细胞",
+      "domain",
+      "注释"
+    ]
+  },
+  {
+    "name": "functional_classification",
+    "title": "功能分类",
+    "category": "标准分析",
+    "description": "功能分类统计与图表",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "注释表"
+    ],
+    "outputs": [
+      "分类统计表",
+      "分类图"
+    ],
+    "keywords": [
+      "功能分类",
+      "分类",
+      "COG",
+      "GO 分类",
+      "统计图"
+    ]
   },
   {
     "name": "repeat_analysis",
     "title": "重复序列分析",
     "category": "标准分析",
     "description": "重复序列 / 低复杂度区域分析",
-    "tech_types": ["蛋白组", "宏蛋白组"],
-    "inputs": ["蛋白序列 / 鉴定表"],
-    "outputs": ["重复序列统计", "结果表"],
-    "keywords": ["重复序列", "低复杂度", "repeat", "repeat_analysis"]
+    "tech_types": [
+      "蛋白组",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "蛋白序列 / 鉴定表"
+    ],
+    "outputs": [
+      "重复序列统计",
+      "结果表"
+    ],
+    "keywords": [
+      "重复序列",
+      "低复杂度",
+      "repeat",
+      "repeat_analysis"
+    ]
   },
   {
-    "name": "Enrich",
-    "title": "富集分析",
-    "category": "个性化",
-    "description": "GO / KEGG / Reactome 等富集分析与气泡图",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "宏蛋白组"],
-    "inputs": ["差异表 / 蛋白列表", "注释库", "背景"],
-    "outputs": ["富集表", "气泡图", "柱状图"],
-    "keywords": ["富集", "enrich", "GO", "KEGG", "Reactome", "通路", "pathway", "气泡图"]
-  },
-  {
-    "name": "GSEA",
-    "title": "GSEA",
-    "category": "个性化",
-    "description": "基因集富集分析：NES、FDR、leading edge",
-    "tech_types": ["TMT", "DIA", "Label-free", "PTM", "转录组"],
-    "inputs": ["表达/定量矩阵", "分组文件", "基因集"],
-    "outputs": ["GSEA 表", "富集曲线", "NES/FDR"],
-    "keywords": ["GSEA", "基因集", "NES", "leading edge", "通路富集", "富集分数"]
-  },
-  {
-    "name": "ssGSEA",
-    "title": "ssGSEA",
-    "category": "个性化",
-    "description": "单样本基因集富集分析",
-    "tech_types": ["TMT", "DIA", "Label-free", "转录组"],
-    "inputs": ["表达/定量矩阵", "基因集"],
-    "outputs": ["ssGSEA 得分表", "热图"],
-    "keywords": ["ssGSEA", "单样本", "基因集", "富集得分"]
+    "name": "std_Rplot",
+    "title": "标准分析图表",
+    "category": "标准分析",
+    "description": "标准分析报告图表（LQPe、Mfuzz、ssGSEA、STY、tissue 等）",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "标准分析结果"
+    ],
+    "outputs": [
+      "标准报告图表"
+    ],
+    "keywords": [
+      "标准图",
+      "报告图",
+      "LQPe",
+      "Mfuzz",
+      "ssGSEA",
+      "STY",
+      "tissue"
+    ]
   },
   {
     "name": "CIBERSORT",
     "title": "CIBERSORT 免疫浸润",
     "category": "个性化",
     "description": "免疫细胞相对比例估计",
-    "tech_types": ["TMT", "DIA", "Label-free", "转录组"],
-    "inputs": ["表达矩阵", "参考矩阵 LM22"],
-    "outputs": ["免疫细胞比例表", "堆叠图"],
-    "keywords": ["CIBERSORT", "免疫浸润", "免疫细胞", "LM22", "浸润"]
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "转录组"
+    ],
+    "inputs": [
+      "表达矩阵",
+      "参考矩阵 LM22"
+    ],
+    "outputs": [
+      "免疫细胞比例表",
+      "堆叠图"
+    ],
+    "keywords": [
+      "CIBERSORT",
+      "免疫浸润",
+      "免疫细胞",
+      "LM22",
+      "浸润"
+    ]
   },
   {
-    "name": "survival",
-    "title": "生存分析",
+    "name": "Correlation_Circos",
+    "title": "相关性 Circos 图",
     "category": "个性化",
-    "description": "生存分析：KM 曲线、Cox 等",
-    "tech_types": ["临床队列", "转录组", "蛋白组"],
-    "inputs": ["表达/定量表", "临床随访表"],
-    "outputs": ["KM 曲线", "Cox 结果表", "森林图"],
-    "keywords": ["生存", "survival", "KM", "Cox", "预后", "随访"]
+    "description": "相关性矩阵的 Circos 环状图",
+    "tech_types": [
+      "转录组",
+      "蛋白组",
+      "代谢组",
+      "多组学"
+    ],
+    "inputs": [
+      "定量表/相关性矩阵"
+    ],
+    "outputs": [
+      "Circos 图",
+      "相关性表"
+    ],
+    "keywords": [
+      "相关性",
+      "circos",
+      "环状图"
+    ]
   },
   {
-    "name": "TF_Activity",
-    "title": "转录因子活性",
+    "name": "Druggability",
+    "title": "蛋白可药性分析",
     "category": "个性化",
-    "description": "转录因子活性分析",
-    "tech_types": ["转录组", "蛋白组", "修饰组"],
-    "inputs": ["表达/定量表", "TF 参考"],
-    "outputs": ["TF 活性表", "热图"],
-    "keywords": ["TF", "转录因子", "活性", "TF_Activity", "调控"]
+    "description": "评估蛋白的可药性/靶点潜力",
+    "tech_types": [
+      "蛋白组",
+      "修饰组"
+    ],
+    "inputs": [
+      "蛋白列表（UniProt ID、Description、GENE）"
+    ],
+    "outputs": [
+      "可药性 report.html",
+      "打分表"
+    ],
+    "keywords": [
+      "可药性",
+      "druggability",
+      "靶点",
+      "药物"
+    ]
+  },
+  {
+    "name": "Enrich",
+    "title": "富集分析",
+    "category": "个性化",
+    "description": "GO / KEGG / Reactome 等富集分析与气泡图",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组"
+    ],
+    "inputs": [
+      "差异表 / 蛋白列表",
+      "注释库",
+      "背景"
+    ],
+    "outputs": [
+      "富集表",
+      "气泡图",
+      "柱状图"
+    ],
+    "keywords": [
+      "富集",
+      "enrich",
+      "GO",
+      "KEGG",
+      "Reactome",
+      "通路",
+      "pathway",
+      "气泡图"
+    ]
+  },
+  {
+    "name": "GSEA",
+    "title": "GSEA",
+    "category": "个性化",
+    "description": "基因集富集分析：NES、FDR、leading edge",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "表达/定量矩阵",
+      "分组文件",
+      "基因集"
+    ],
+    "outputs": [
+      "GSEA 表",
+      "富集曲线",
+      "NES/FDR"
+    ],
+    "keywords": [
+      "GSEA",
+      "基因集",
+      "NES",
+      "leading edge",
+      "通路富集",
+      "富集分数"
+    ]
+  },
+  {
+    "name": "GroupFileConvert",
+    "title": "分组文件转换",
+    "category": "个性化",
+    "description": "样本表与分组信息转换为 repeat_list / group 文件",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "宏蛋白组",
+      "转录组"
+    ],
+    "inputs": [
+      "样本表",
+      "分组信息"
+    ],
+    "outputs": [
+      "group / repeat_list 文件"
+    ],
+    "keywords": [
+      "分组文件",
+      "group",
+      "repeat_list",
+      "转换"
+    ]
+  },
+  {
+    "name": "GseaVis",
+    "title": "GSEA 可视化",
+    "category": "个性化",
+    "description": "GSEA 结果可视化",
+    "tech_types": [
+      "转录组",
+      "蛋白组"
+    ],
+    "inputs": [
+      "GSEA 结果"
+    ],
+    "outputs": [
+      "GSEA 图"
+    ],
+    "keywords": [
+      "GSEA 图",
+      "可视化",
+      "GseaVis"
+    ]
+  },
+  {
+    "name": "Humanbase",
+    "title": "组织/功能网络",
+    "category": "个性化",
+    "description": "基于 HumanBase 的组织/功能网络分析",
+    "tech_types": [
+      "转录组",
+      "蛋白组"
+    ],
+    "inputs": [
+      "基因/蛋白列表"
+    ],
+    "outputs": [
+      "网络",
+      "功能富集结果"
+    ],
+    "keywords": [
+      "Humanbase",
+      "组织网络",
+      "功能网络"
+    ]
+  },
+  {
+    "name": "Kinase_Analysis",
+    "title": "激酶活性分析",
+    "category": "个性化",
+    "description": "基于 iGPS/GPS 与 KSEA/GSEA 的激酶活性与底物分析",
+    "tech_types": [
+      "PTM",
+      "修饰组",
+      "蛋白组"
+    ],
+    "inputs": [
+      "MS 表（含 Ratio）",
+      "分组文件",
+      "激酶注释/序列"
+    ],
+    "outputs": [
+      "激酶活性表",
+      "热图",
+      "富集结果"
+    ],
+    "keywords": [
+      "激酶",
+      "kinase",
+      "KSEA",
+      "iGPS",
+      "磷酸化"
+    ]
+  },
+  {
+    "name": "MachineLearning",
+    "title": "机器学习建模",
+    "category": "个性化",
+    "description": "特征筛选与机器学习建模/验证",
+    "tech_types": [
+      "蛋白组",
+      "修饰组",
+      "转录组",
+      "临床队列"
+    ],
+    "inputs": [
+      "定量/临床表",
+      "分组/标签",
+      "独立验证集（可选）"
+    ],
+    "outputs": [
+      "模型",
+      "ROC",
+      "特征重要性",
+      "报告"
+    ],
+    "keywords": [
+      "机器学习",
+      "建模",
+      "分类",
+      "特征筛选",
+      "ROC",
+      "xgboost"
+    ]
+  },
+  {
+    "name": "MapMan",
+    "title": "MapMan 通路可视化",
+    "category": "个性化",
+    "description": "MapMan 通路注释与可视化",
+    "tech_types": [
+      "转录组",
+      "蛋白组",
+      "代谢组"
+    ],
+    "inputs": [
+      "差异表/注释"
+    ],
+    "outputs": [
+      "MapMan 通路图"
+    ],
+    "keywords": [
+      "MapMan",
+      "通路可视化",
+      "通路"
+    ]
+  },
+  {
+    "name": "Molecular_Dynamics",
+    "title": "分子动力学模拟",
+    "category": "个性化",
+    "description": "蛋白修饰结构建模与 GROMACS 分子动力学模拟",
+    "tech_types": [
+      "蛋白组",
+      "PTM"
+    ],
+    "inputs": [
+      "蛋白 PDB",
+      "修饰位点"
+    ],
+    "outputs": [
+      "RMSD/RMSF/Rg/SASA",
+      "3D 自由能",
+      "报告"
+    ],
+    "keywords": [
+      "分子动力学",
+      "MD",
+      "GROMACS",
+      "RMSD",
+      "分子对接"
+    ]
+  },
+  {
+    "name": "Molecular_Subtype",
+    "title": "分子分型",
+    "category": "个性化",
+    "description": "基于一致性聚类/NMF 的分子分型",
+    "tech_types": [
+      "蛋白组",
+      "修饰组",
+      "转录组"
+    ],
+    "inputs": [
+      "MS 表",
+      "repeat_list",
+      "分组"
+    ],
+    "outputs": [
+      "分型报告",
+      "亚型",
+      "差异结果"
+    ],
+    "keywords": [
+      "分子分型",
+      "亚型",
+      "聚类",
+      "consensus",
+      "NMF"
+    ]
+  },
+  {
+    "name": "Molecular_Subtype_CCP",
+    "title": "循环查找最优分型",
+    "category": "个性化",
+    "description": "基于临床特征循环查找最优分型",
+    "tech_types": [
+      "蛋白组",
+      "转录组",
+      "临床队列"
+    ],
+    "inputs": [
+      "分型结果",
+      "临床特征"
+    ],
+    "outputs": [
+      "最优分型结果"
+    ],
+    "keywords": [
+      "最优分型",
+      "循环",
+      "临床特征",
+      "CCP"
+    ]
+  },
+  {
+    "name": "MultiOmicsViz",
+    "title": "多组学可视化",
+    "category": "个性化",
+    "description": "多组学结果整合可视化",
+    "tech_types": [
+      "多组学"
+    ],
+    "inputs": [
+      "多组学结果"
+    ],
+    "outputs": [
+      "整合图"
+    ],
+    "keywords": [
+      "多组学",
+      "可视化",
+      "MultiOmics"
+    ]
+  },
+  {
+    "name": "Overlap_Analysis",
+    "title": "集合重叠分析",
+    "category": "个性化",
+    "description": "多集合 Venn / UpSetR 重叠分析",
+    "tech_types": [
+      "蛋白组",
+      "转录组",
+      "代谢组"
+    ],
+    "inputs": [
+      "多个基因/蛋白列表"
+    ],
+    "outputs": [
+      "Venn/UpSet 图",
+      "交集表"
+    ],
+    "keywords": [
+      "Venn",
+      "UpSet",
+      "交集",
+      "重叠",
+      "overlap"
+    ]
   },
   {
     "name": "PTMdrugs",
     "title": "修饰药物/靶点",
     "category": "个性化",
     "description": "修饰相关药物 / 靶点分析",
-    "tech_types": ["PTM", "修饰组"],
-    "inputs": ["修饰位点表"],
-    "outputs": ["药物/靶点表", "网络图"],
-    "keywords": ["修饰", "药物", "靶点", "PTMdrugs", "激酶"]
+    "tech_types": [
+      "PTM",
+      "修饰组"
+    ],
+    "inputs": [
+      "修饰位点表"
+    ],
+    "outputs": [
+      "药物/靶点表",
+      "网络图"
+    ],
+    "keywords": [
+      "修饰",
+      "药物",
+      "靶点",
+      "PTMdrugs",
+      "激酶"
+    ]
+  },
+  {
+    "name": "PTR",
+    "title": "蛋白-转录组关联（PTR）",
+    "category": "个性化",
+    "description": "蛋白组与转录组定量/差异关联分析",
+    "tech_types": [
+      "蛋白组",
+      "转录组"
+    ],
+    "inputs": [
+      "蛋白定量表",
+      "转录组定量表",
+      "分组",
+      "注释"
+    ],
+    "outputs": [
+      "PTR 结果",
+      "散点图",
+      "富集结果"
+    ],
+    "keywords": [
+      "PTR",
+      "转录组",
+      "蛋白转录组关联",
+      "多组学"
+    ]
+  },
+  {
+    "name": "Secreted",
+    "title": "分泌蛋白分析",
+    "category": "个性化",
+    "description": "分泌蛋白/信号肽分析与注释",
+    "tech_types": [
+      "蛋白组",
+      "转录组"
+    ],
+    "inputs": [
+      "注释表",
+      "分组"
+    ],
+    "outputs": [
+      "分泌蛋白列表",
+      "图"
+    ],
+    "keywords": [
+      "分泌蛋白",
+      "secreted",
+      "信号肽"
+    ]
+  },
+  {
+    "name": "StatisticalTest",
+    "title": "统计检验",
+    "category": "个性化",
+    "description": "t-test / Mann-Whitney U 计算 Ratio、P value、CV",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "MS 表",
+      "分组"
+    ],
+    "outputs": [
+      "Ratio/P/CV 结果表"
+    ],
+    "keywords": [
+      "统计检验",
+      "ttest",
+      "utest",
+      "P value",
+      "CV"
+    ]
+  },
+  {
+    "name": "TF_Activity",
+    "title": "转录因子活性",
+    "category": "个性化",
+    "description": "转录因子活性分析",
+    "tech_types": [
+      "转录组",
+      "蛋白组",
+      "修饰组"
+    ],
+    "inputs": [
+      "表达/定量表",
+      "TF 参考"
+    ],
+    "outputs": [
+      "TF 活性表",
+      "热图"
+    ],
+    "keywords": [
+      "TF",
+      "转录因子",
+      "活性",
+      "TF_Activity",
+      "调控"
+    ]
   },
   {
     "name": "TPP",
     "title": "热蛋白组分析",
     "category": "个性化",
     "description": "热蛋白组分析（TPP）",
-    "tech_types": ["TPP", "蛋白组"],
-    "inputs": ["热蛋白组数据", "分组"],
-    "outputs": ["TPP 结果表", "曲线图"],
-    "keywords": ["TPP", "热蛋白组", "thermal", "熔解曲线"]
+    "tech_types": [
+      "TPP",
+      "蛋白组"
+    ],
+    "inputs": [
+      "热蛋白组数据",
+      "分组"
+    ],
+    "outputs": [
+      "TPP 结果表",
+      "曲线图"
+    ],
+    "keywords": [
+      "TPP",
+      "热蛋白组",
+      "thermal",
+      "熔解曲线"
+    ]
+  },
+  {
+    "name": "Unsupervised_Clustering",
+    "title": "无监督聚类",
+    "category": "个性化",
+    "description": "对样本/特征做无监督聚类与热图",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "定量矩阵"
+    ],
+    "outputs": [
+      "聚类结果",
+      "热图"
+    ],
+    "keywords": [
+      "无监督聚类",
+      "聚类",
+      "热图"
+    ]
+  },
+  {
+    "name": "WGCNA",
+    "title": "加权共表达网络",
+    "category": "个性化",
+    "description": "WGCNA 共表达网络与模块分析",
+    "tech_types": [
+      "蛋白组",
+      "转录组"
+    ],
+    "inputs": [
+      "表达/定量表",
+      "临床特征表",
+      "注释"
+    ],
+    "outputs": [
+      "模块",
+      "网络",
+      "报告"
+    ],
+    "keywords": [
+      "WGCNA",
+      "共表达",
+      "模块",
+      "网络"
+    ]
+  },
+  {
+    "name": "causalPath",
+    "title": "因果通路分析",
+    "category": "个性化",
+    "description": "基于先验的因果通路/调控分析",
+    "tech_types": [
+      "转录组",
+      "蛋白组",
+      "修饰组"
+    ],
+    "inputs": [
+      "差异表",
+      "通路/先验"
+    ],
+    "outputs": [
+      "因果通路图",
+      "结果表"
+    ],
+    "keywords": [
+      "因果",
+      "通路",
+      "causal",
+      "causalPath"
+    ]
+  },
+  {
+    "name": "conserved",
+    "title": "修饰位点保守性",
+    "category": "个性化",
+    "description": "修饰位点保守性分析",
+    "tech_types": [
+      "PTM",
+      "修饰组"
+    ],
+    "inputs": [
+      "修饰位点表",
+      "序列/注释"
+    ],
+    "outputs": [
+      "保守性结果",
+      "图"
+    ],
+    "keywords": [
+      "保守性",
+      "conserved",
+      "修饰位点"
+    ]
+  },
+  {
+    "name": "diff_test",
+    "title": "自定义差异检验",
+    "category": "个性化",
+    "description": "对两组/多组做自定义统计检验（t 检验/非参）",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "定量表",
+      "分组文件"
+    ],
+    "outputs": [
+      "差异结果表"
+    ],
+    "keywords": [
+      "差异检验",
+      "t 检验",
+      "非参",
+      "diff_test"
+    ]
+  },
+  {
+    "name": "drawProteins",
+    "title": "蛋白结构域绘图",
+    "category": "个性化",
+    "description": "蛋白结构域与修饰位点绘图",
+    "tech_types": [
+      "蛋白组",
+      "PTM"
+    ],
+    "inputs": [
+      "蛋白 ID/注释"
+    ],
+    "outputs": [
+      "结构域图"
+    ],
+    "keywords": [
+      "结构域",
+      "蛋白图",
+      "drawProteins"
+    ]
+  },
+  {
+    "name": "icelogo",
+    "title": "序列 logo / motif 分析",
+    "category": "个性化",
+    "description": "修饰位点周围序列 motif 的 iceLogo 分析",
+    "tech_types": [
+      "PTM",
+      "修饰组"
+    ],
+    "inputs": [
+      "修饰位点序列"
+    ],
+    "outputs": [
+      "iceLogo 图",
+      "motif 结果"
+    ],
+    "keywords": [
+      "motif",
+      "logo",
+      "icelogo",
+      "序列"
+    ]
+  },
+  {
+    "name": "imputation",
+    "title": "缺失值填充",
+    "category": "个性化",
+    "description": "缺失值评估与多种填充策略",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组",
+      "代谢组"
+    ],
+    "inputs": [
+      "定量矩阵",
+      "缺失率参数"
+    ],
+    "outputs": [
+      "填充后矩阵",
+      "评估报告"
+    ],
+    "keywords": [
+      "缺失值",
+      "填充",
+      "imputation",
+      "补值"
+    ]
+  },
+  {
+    "name": "metabolite_cross",
+    "title": "蛋白-代谢组关联",
+    "category": "个性化",
+    "description": "蛋白组与代谢组的关联分析、KEGG 注释与相关性网络",
+    "tech_types": [
+      "蛋白组",
+      "代谢组"
+    ],
+    "inputs": [
+      "蛋白 MS 表",
+      "代谢组定量表",
+      "样本分组",
+      "KEGG 注释"
+    ],
+    "outputs": [
+      "关联网络",
+      "通路表",
+      "图"
+    ],
+    "keywords": [
+      "代谢组",
+      "关联",
+      "蛋白代谢",
+      "KEGG",
+      "多组学"
+    ]
+  },
+  {
+    "name": "pairedT",
+    "title": "配对检验",
+    "category": "个性化",
+    "description": "配对样本 t 检验",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "配对样本定量表"
+    ],
+    "outputs": [
+      "配对检验结果表"
+    ],
+    "keywords": [
+      "配对",
+      "paired t",
+      "配对检验"
+    ]
+  },
+  {
+    "name": "secondary_structure",
+    "title": "二级结构预测",
+    "category": "个性化",
+    "description": "修饰位点二级结构预测",
+    "tech_types": [
+      "PTM",
+      "修饰组"
+    ],
+    "inputs": [
+      "修饰位点",
+      "序列/结构"
+    ],
+    "outputs": [
+      "二级结构结果"
+    ],
+    "keywords": [
+      "二级结构",
+      "secondary structure",
+      "修饰位点"
+    ]
+  },
+  {
+    "name": "secondary_structure_boxplot",
+    "title": "二级结构箱线图",
+    "category": "个性化",
+    "description": "二级结构结果箱线图",
+    "tech_types": [
+      "PTM",
+      "修饰组"
+    ],
+    "inputs": [
+      "二级结构结果"
+    ],
+    "outputs": [
+      "箱线图"
+    ],
+    "keywords": [
+      "二级结构",
+      "箱线图"
+    ]
+  },
+  {
+    "name": "ssGSEA",
+    "title": "ssGSEA",
+    "category": "个性化",
+    "description": "单样本基因集富集分析",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "转录组"
+    ],
+    "inputs": [
+      "表达/定量矩阵",
+      "基因集"
+    ],
+    "outputs": [
+      "ssGSEA 得分表",
+      "热图"
+    ],
+    "keywords": [
+      "ssGSEA",
+      "单样本",
+      "基因集",
+      "富集得分"
+    ]
+  },
+  {
+    "name": "survival",
+    "title": "生存分析",
+    "category": "个性化",
+    "description": "生存分析：KM 曲线、Cox 等",
+    "tech_types": [
+      "临床队列",
+      "转录组",
+      "蛋白组"
+    ],
+    "inputs": [
+      "表达/定量表",
+      "临床随访表"
+    ],
+    "outputs": [
+      "KM 曲线",
+      "Cox 结果表",
+      "森林图"
+    ],
+    "keywords": [
+      "生存",
+      "survival",
+      "KM",
+      "Cox",
+      "预后",
+      "随访"
+    ]
+  },
+  {
+    "name": "three_line_table",
+    "title": "三线表生成",
+    "category": "个性化",
+    "description": "将结果表生成规范三线表文档",
+    "tech_types": [
+      "通用"
+    ],
+    "inputs": [
+      "结果表"
+    ],
+    "outputs": [
+      "三线表文档"
+    ],
+    "keywords": [
+      "三线表",
+      "表格",
+      "docx"
+    ]
+  },
+  {
+    "name": "transcript_cross",
+    "title": "转录组-蛋白组关联",
+    "category": "个性化",
+    "description": "蛋白组与转录组定量/差异相关性关联分析",
+    "tech_types": [
+      "蛋白组",
+      "转录组"
+    ],
+    "inputs": [
+      "蛋白表",
+      "转录组表",
+      "分组",
+      "注释"
+    ],
+    "outputs": [
+      "相关性结果",
+      "热图",
+      "图"
+    ],
+    "keywords": [
+      "转录组",
+      "关联",
+      "相关性",
+      "transcript"
+    ]
+  },
+  {
+    "name": "transmeta_cross",
+    "title": "转录组-代谢组关联",
+    "category": "个性化",
+    "description": "转录组与代谢组关联分析",
+    "tech_types": [
+      "转录组",
+      "代谢组"
+    ],
+    "inputs": [
+      "转录组表",
+      "代谢组表",
+      "分组"
+    ],
+    "outputs": [
+      "关联结果",
+      "图"
+    ],
+    "keywords": [
+      "转录组代谢组",
+      "关联",
+      "多组学"
+    ]
+  },
+  {
+    "name": "volcano_plot",
+    "title": "火山图绘制",
+    "category": "个性化",
+    "description": "根据差异结果绘制火山图",
+    "tech_types": [
+      "TMT",
+      "DIA",
+      "Label-free",
+      "PTM",
+      "转录组"
+    ],
+    "inputs": [
+      "差异表/结果"
+    ],
+    "outputs": [
+      "火山图"
+    ],
+    "keywords": [
+      "火山图",
+      "volcano"
+    ]
   }
 ]

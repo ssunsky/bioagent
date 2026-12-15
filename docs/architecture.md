@@ -1,4 +1,4 @@
-# BioAgent Platform 架构设计
+# 生信 Agent 与科研问答系统 架构设计
 
 > 版本：v0.1（2026-12-08）
 > 范围：蛋白组 / 修饰组学知识库问答 + 分析 Agent；单细胞作为可插拔 Skill Pack。
