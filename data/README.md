@@ -7,11 +7,23 @@ data/
 ├── corpus/                 # 原始文档（本地私有，不提交）
 │   ├── platform/           # 云平台操作手册、FAQ、错误码
 │   ├── modules/            # 各分析模块 README / 参数说明
+│   ├── interpretation/     # 结果解读 FAQ
+│   ├── handbook/           # 产品手册 Markdown（script 生成）
 │   ├── reports/            # 结果模板、报告样例
 │   └── sop/                # 内部 SOP
 ├── index/                  # 入库生成（chunks.jsonl、后续向量索引）
 └── evals/                  # 评测集（问答对、任务）
 ```
+
+## 产品手册导入
+
+将《生信分析百宝箱》PDF 放在项目上级目录，执行：
+
+```bash
+python scripts/import_handbook.py
+```
+
+会在 `data/corpus/handbook/` 生成按分类和产品分节的 Markdown。
 
 ## 入库
 

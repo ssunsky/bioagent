@@ -38,7 +38,13 @@
 
 `pre_analysis`（docx）、`pipeline_quant`、`diff_statistics`、`functional_annotation`、`functional_classification`、`PPI`、`Q_classification`、`repeat_analysis`、`Enrich`、`GSEA`、`survival`、`TF_Activity`、`Druggability`、`Kinase_Analysis`、`MachineLearning`、`Molecular_Dynamics`（T1.md）、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`PTR`、`WGCNA`、`transcript_cross`、`metabolite_cross`、`imputation`、`StatisticalTest`、`Overlap_Analysis`、`Secreted`、`TPP` 等。
 
-入库结果：189 个 chunk；QA 31/31、模块推荐 40/40、module-recommendation 16/16、result-reading 16/16、proteomics-diff-analysis 6/6。
+### 3. 产品手册知识库（2026-12-16 新增）
+
+- 来源：《生信手册 v4.0.1（百宝箱 2024 版本）》PDF，共 124 页；由 `scripts/import_handbook.py` 转为 Markdown 存入 `data/corpus/handbook/`（本地，已 gitignore）。
+- 覆盖 5 大类共 56 个产品：标准报告 11、数据中心 3、科学作图 9、算法模块 21、联合分析 12；每个产品保留应用场景、分析方法、图表展示说明（已移除价格与联系方式）。
+- 对应补充 40 条手册 QA 评测问题（`data/evals/qa_cases.jsonl` 中 source 为 `handbook/`），并在检索中加入“结果解读 / 产品说明”问法意图加权。
+
+入库结果：334 个 chunk；QA 71/71、模块推荐 40/40、module-recommendation 16/16、result-reading 16/16、proteomics-diff-analysis 6/6。
 
 ## 二、还需要你确认 / 提供的数据
 

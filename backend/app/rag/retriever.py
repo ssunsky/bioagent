@@ -64,9 +64,15 @@ class BM25Retriever:
         scores = self._bm25.get_scores(query_tokens)
 
         def bonus(chunk: dict) -> float:
-            """标题/正文命中加权；英文缩写（GSEA/NES/CIBERSORT）权重更高。"""
+            """标题/正文命中加权；英文缩写（GSEA/NES/CIBERSORT）权重更高。
+
+            另外按问法做轻量意图加权：
+            - “怎么看 / 说明什么 / 怎么理解”偏结果解读，优先 interpretation/；
+            - “是什么 / 做什么 / 用什么软件 / 原理”偏产品说明，优先 handbook/。
+            """
             section = (chunk.get("section") or "").lower()
             text = (chunk.get("text") or "").lower()
+            source = chunk.get("source") or ""
             value = 0.0
             for token in query_set:
                 weight = 10.0 if token.isascii() and len(token) >= 3 else 2.0
@@ -74,6 +80,17 @@ class BM25Retriever:
                     value += weight
                 elif token in text:
                     value += weight * 0.5
+            reading_intent = any(k in query for k in (
+                "怎么看", "怎么解读", "如何解读", "解读", "说明什么", "什么意思",
+                "怎么理解", "如何理解", "怎么用", "如何用", "怎么区分", "注意什么",
+            ))
+            if reading_intent and source.startswith("interpretation/"):
+                value += 6.0
+            guide_intent = any(k in query for k in (
+                "是什么", "做什么", "用什么软件", "原理", "分析方法", "主要用途", "有什么作用",
+            ))
+            if guide_intent and source.startswith("handbook/"):
+                value += 6.0
             return value
 
         ranked = sorted(

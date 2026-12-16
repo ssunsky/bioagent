@@ -4,13 +4,14 @@
 
 ## 在线演示
 
-- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 示例问答，支持中英文切换，默认中文）：https://ssunsky.github.io/bio-db-platform-demo/bioagent/
+- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 产品手册 FAQ，支持中英文切换，默认中文）：https://ssunsky.github.io/bioagent/ （备用：https://ssunsky.github.io/bio-db-platform-demo/bioagent/）
 - 本地预览：`cd docs && python -m http.server 8080`
 - 演示页面结构：`docs/index.html` + `docs/styles.css` + `docs/app.js` + `docs/data.js`（纯前端，不调用真实大模型）
 
 ## 功能
 
-- **知识问答**：解析模块 README、SOP、结果模板与平台手册，回答平台操作、参数含义、结果解读；带引用，资料未覆盖时拒答并建议转人工。
+- **知识问答**：解析模块 README、SOP、结果模板、平台手册与《生信分析百宝箱 2024》产品手册（5 大类 56 个产品），回答平台操作、产品说明、参数含义、结果解读；带引用，资料未覆盖时拒答并建议转人工。
+- **产品手册入库**：`scripts/import_handbook.py` 将 PDF 手册按目录产品切分清洗为 Markdown（`data/corpus/handbook/`），保留应用场景、分析方法与图表展示说明。
 - **分析模块推荐**：PostgreSQL/JSON 52 个模块的目录（输入格式、参数、输出、适用技术类型）+ 关键词/技术类型/输入输出打分，推荐 Top-3 模块并说明理由。
 - **Skill 管理与测试**：Skill 注册表（proteomics-diff-analysis、result-reading、module-recommendation）；`module-recommendation`、`result-reading`、`proteomics-diff-analysis` 均可真实跑测试用例（后者使用 `data/evals/diff_test/` 合成夹具）。
 - **Agent 路由**：轻量状态机把问题路由到「知识问答 / 模块推荐 / Skill 评测」，当前纯 Python 实现，后续可替换为 LangGraph 图。
@@ -55,6 +56,8 @@ cd bioagent/backend
 python -m pip install fastapi "uvicorn[standard]" pydantic-settings httpx python-multipart jieba rank-bm25 python-docx pypdf
 
 cd ..
+# 可选：把《生信分析百宝箱》PDF 转为知识库 Markdown（需本地放置 PDF）
+python scripts/import_handbook.py
 python scripts/ingest.py
 
 cd backend
@@ -94,7 +97,7 @@ python scripts/eval.py
 
 ```text
 === QA retrieval ===
-cases: 31 | hit@1: 31/31 | hit@3: 31/31 | MRR: 1.000
+cases: 71 | hit@1: 71/71 | hit@3: 71/71 | MRR: 1.000
 === Module recommendation ===
 cases: 40 | hit@1: 40/40 | hit@3: 40/40
 === Skill tests ===
@@ -122,6 +125,6 @@ cd backend && pytest -q
 
 ## 数据与合规
 
-- `data/corpus/` 下的训练/演示语料（含 mode 模块 README）仅本地使用，已 gitignore。
+- `data/corpus/` 下的训练/演示语料（含 mode 模块 README 与产品手册 Markdown）仅本地使用，已 gitignore；PDF 原文件不提交。
 - 公开仓库只放示例/合成数据；公司文档与客户数据需脱敏并保持私有。
 - 本项目为个人学习与求职作品，不复用前公司专有算法库代码与数据。
