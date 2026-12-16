@@ -4,7 +4,7 @@
 
 ## 在线演示
 
-- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 示例问答）：https://ssunsky.github.io/bioagent/
+- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 示例问答）：https://ssunsky.github.io/bio-db-platform-demo/bioagent/
 - 本地预览：`cd docs && python -m http.server 8080`
 
 ## 功能
