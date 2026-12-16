@@ -122,7 +122,7 @@ ALL_NAMES = [name for cat in CATEGORIES for name, _ in cat["items"]]
 ALL_NAMES_CLEAN = [re.sub(r"\s+", "", n) for n in ALL_NAMES]
 
 PARA_START = re.compile(
-    r"^(应用场景|分析方法|图表展示|注[：:]|参考文献|景杰云平台|.*云平台小工具|"
+    r"^(应用场景|分析方法|图表展示|注[：:]|参考文献|.*云平台小工具|"
     r"生物信息服务手册|\d+[）)]|[一二三四五六七八九十]+[、.])"
 )
 
