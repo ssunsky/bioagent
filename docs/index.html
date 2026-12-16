@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生信 Agent 与科研问答系统</title>
+<title>BioAgent 生信知识问答</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,7 +13,7 @@
   <div class="container nav-inner">
     <a class="brand" href="#home">
       <img class="logo-img" src="logo.svg" alt="logo">
-      <span data-i18n="brand">生信 Agent 与科研问答系统</span>
+      <span data-i18n="brand">BioAgent 生信知识问答</span>
     </a>
     <nav class="nav-links">
       <a href="#home" data-i18n="nav.home">首页</a>
@@ -32,19 +32,19 @@
 <section class="hero" id="home">
   <div class="hero-glow"></div>
   <div class="container hero-inner">
-    <span class="hero-badge" data-i18n="hero.badge">面向蛋白组与修饰组等组学数据的科研问答助手</span>
-    <h1 data-i18n="hero.title">让生信分析结果更容易被读懂</h1>
-    <p class="hero-sub" data-i18n="hero.sub">基于知识库检索（含生信分析百宝箱 56 个产品手册）、模块目录推荐与 Skill 测试框架，回答平台使用、产品说明与结果解读问题，推荐合适的分析模块，并用真实测试用例验证能力。</p>
+    <span class="hero-badge" data-i18n="hero.badge">个人项目 · 检索问答 + 模块推荐 + Skill 测试</span>
+    <h1 data-i18n="hero.title">生信知识问答与模块推荐</h1>
+    <p class="hero-sub" data-i18n="hero.sub">整理了一些蛋白组、修饰组常见分析模块的说明和问答示例，用 BM25 做检索问答，再按关键词和数据类型推荐模块。</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#qa" data-i18n="hero.cta1">开始提问</a>
-      <a class="btn ghost" href="#modules" data-i18n="hero.cta2">浏览 52 个分析模块</a>
+      <a class="btn primary" href="#qa" data-i18n="hero.cta1">试着问一句</a>
+      <a class="btn ghost" href="#modules" data-i18n="hero.cta2">看模块列表</a>
     </div>
     <div class="stats">
       <div class="stat"><b>52</b><span data-i18n="stat.modules">分析模块</span></div>
-      <div class="stat"><b>334</b><span data-i18n="stat.chunks">知识库片段</span></div>
-      <div class="stat"><b>3</b><span data-i18n="stat.skills">Skill 测试集</span></div>
-      <div class="stat"><b>71/71</b><span data-i18n="stat.qa">问答评测命中</span></div>
-      <div class="stat"><b>40/40</b><span data-i18n="stat.rec">推荐评测命中</span></div>
+      <div class="stat"><b>334</b><span data-i18n="stat.chunks">文档片段</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat.skills">Skill 测试</span></div>
+      <div class="stat"><b>71/71</b><span data-i18n="stat.qa">问答测试命中</span></div>
+      <div class="stat"><b>40/40</b><span data-i18n="stat.rec">推荐测试命中</span></div>
     </div>
   </div>
 </section>
@@ -53,15 +53,15 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow" data-i18n="qa.eyebrow">KNOWLEDGE QA</span>
-      <h2 data-i18n="qa.title">科研知识问答</h2>
-      <p data-i18n="qa.sub">支持结果解读、平台使用、模块推荐与 Skill 评测四类问题；演示版内置精选 FAQ 与本地推荐逻辑，不调用真实大模型。</p>
+      <h2 data-i18n="qa.title">知识问答</h2>
+      <p data-i18n="qa.sub">下面内置了一些常见问题示例，问题和答案都写在前端脚本里，不会请求后端或大模型。</p>
     </div>
     <div class="qa-grid">
       <div class="chat-card">
         <div class="chat-head">
           <div class="chat-dots"><i></i><i></i><i></i></div>
-          <span data-i18n="qa.chatTitle">生信 Agent 助手</span>
-          <span class="chat-tag" data-i18n="qa.demoTag">静态演示</span>
+          <span data-i18n="qa.chatTitle">问答助手</span>
+          <span class="chat-tag" data-i18n="qa.demoTag">本地示例</span>
         </div>
         <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
         <form id="chatForm" class="chat-input-row" autocomplete="off">
@@ -73,11 +73,11 @@
         <h3 data-i18n="qa.samplesTitle">试试这些问题</h3>
         <div id="sampleQuestions" class="sample-list"></div>
         <div class="qa-route-card">
-          <h4 data-i18n="qa.routeTitle">Agent 路由规则</h4>
+          <h4 data-i18n="qa.routeTitle">问题分流</h4>
           <ul>
-            <li><span class="route-dot kb"></span><span data-i18n="qa.route1">知识问答：平台使用、结果解读</span></li>
+            <li><span class="route-dot kb"></span><span data-i18n="qa.route1">知识问答：结果解读、使用说明</span></li>
             <li><span class="route-dot rec"></span><span data-i18n="qa.route2">模块推荐：按技术类型、输入输出匹配</span></li>
-            <li><span class="route-dot skill"></span><span data-i18n="qa.route3">Skill 评测：展示技能与测试用例</span></li>
+            <li><span class="route-dot skill"></span><span data-i18n="qa.route3">Skill 测试：技能列表与用例</span></li>
           </ul>
         </div>
       </aside>
@@ -90,7 +90,7 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="modules.eyebrow">MODULE CATALOG</span>
       <h2 data-i18n="modules.title">分析模块目录</h2>
-      <p data-i18n="modules.sub">覆盖初分析、标准分析与 41 个个性化小工具，共 52 个模块；每个模块包含适用技术类型、输入与输出说明。</p>
+      <p data-i18n="modules.sub">整理了两类标准分析和 41 个个性化模块，共 52 个；每个模块写了适用技术类型、输入和输出。</p>
     </div>
     <div class="module-toolbar">
       <div id="catFilters" class="cat-filters">
@@ -114,7 +114,7 @@
     <div class="section-head">
       <span class="eyebrow" data-i18n="skills.eyebrow">SKILL EVALUATION</span>
       <h2 data-i18n="skills.title">Skill 能力与测试</h2>
-      <p data-i18n="skills.sub">把 Agent 能力拆成可测试的 Skill：每个 Skill 有明确的输入输出和一组测试用例，可一键运行并查看通过情况。</p>
+      <p data-i18n="skills.sub">把几个常用能力拆成 Skill，每个 Skill 带一组测试用例；点击运行可以看通过情况（数据是内置的）。</p>
     </div>
     <div id="skillGrid" class="skill-grid"></div>
     <div class="eval-summary">
@@ -130,12 +130,11 @@
   <div class="container about-grid">
     <div>
       <span class="eyebrow" data-i18n="about.eyebrow">ABOUT</span>
-      <h2 data-i18n="about.title">关于这个系统</h2>
-      <p data-i18n="about.p1">本项目以蛋白质组、修饰组等生信分析产品的真实交付场景为背景，搭建了一个轻量级的科研问答与模块推荐 Agent；知识库覆盖 52 个分析模块、结果解读 FAQ 与《生信分析百宝箱 2024》产品手册中的 56 个产品，用于帮助客户与交付人员理解平台使用方式、产品说明、解读分析结果并选择合适的小工具。</p>
-      <p data-i18n="about.p2">系统采用 FastAPI + Pydantic + BM25 检索 + DeepSeek API 的架构，内置轻量路由、模块目录、Skill 注册表与评测脚本；当前页面是纯前端静态演示，所有回答与推荐均在浏览器本地生成。</p>
+      <h2 data-i18n="about.title">关于这个项目</h2>
+      <p data-i18n="about.p1">这是个个人练习项目。平时查分析模块说明和结果解读比较费时间，就把常用文档整理成一个小型知识库，做了问答、模块推荐和几个 Skill 测试。</p>
+      <p data-i18n="about.p2">后端用 FastAPI，检索先用 jieba 分词加 BM25，再接 DeepSeek API 生成回答（没配 key 时退回抽取式回答）。这个仓库里的页面是纯静态的，只用整理好的模块目录和示例问答。</p>
       <div class="about-links">
-        <a class="btn primary" href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener" data-i18n="about.link1">查看源码仓库</a>
-        <a class="btn ghost" href="https://ssunsky.github.io/bio-db-platform-demo/" target="_blank" rel="noopener" data-i18n="about.link2">配套建库平台演示</a>
+        <a class="btn primary" href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener" data-i18n="about.link1">查看源码</a>
       </div>
     </div>
     <div class="about-card">
@@ -154,7 +153,7 @@
 
 <footer class="footer">
   <div class="container footer-inner">
-    <span data-i18n="footer.left">生信 Agent 与科研问答系统 · 静态演示</span>
+    <span data-i18n="footer.left">BioAgent 生信知识问答 · 个人项目</span>
     <span><a href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener">github.com/ssunsky/bioagent</a></span>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-/* 生信 Agent 与科研问答系统 · 静态演示（中/英切换，默认中文，无后端） */
+/* BioAgent 生信知识问答 · 静态页面（中/英切换，默认中文，无后端） */
 (function () {
   const DATA = window.__BIOAGENT_DATA__ || { MODULES: [], SKILLS: [] };
   const MODULES = DATA.MODULES || [];
@@ -6,64 +6,64 @@
 
   const I18N = {
     zh: {
-      brand: '生信 Agent 与科研问答系统',
+      brand: 'BioAgent 生信知识问答',
       'nav.home': '首页', 'nav.qa': '知识问答', 'nav.modules': '分析模块', 'nav.skills': 'Skill 评测', 'nav.about': '关于',
-      'hero.badge': '面向蛋白组与修饰组等组学数据的科研问答助手',
-      'hero.title': '让生信分析结果更容易被读懂',
-      'hero.sub': '基于知识库检索（含生信分析百宝箱 56 个产品手册）、模块目录推荐与 Skill 测试框架，回答平台使用、产品说明与结果解读问题，推荐合适的分析模块，并用真实测试用例验证能力。',
-      'hero.cta1': '开始提问', 'hero.cta2': '浏览 52 个分析模块',
-      'stat.modules': '分析模块', 'stat.chunks': '知识库片段', 'stat.skills': 'Skill 测试集', 'stat.qa': '问答评测命中', 'stat.rec': '推荐评测命中',
-      'qa.eyebrow': 'KNOWLEDGE QA', 'qa.title': '科研知识问答',
-      'qa.sub': '支持结果解读、平台使用、模块推荐与 Skill 评测四类问题；演示版内置精选 FAQ 与本地推荐逻辑，不调用真实大模型。',
-      'qa.chatTitle': '生信 Agent 助手', 'qa.demoTag': '静态演示',
+      'hero.badge': '个人项目 · 检索问答 + 模块推荐 + Skill 测试',
+      'hero.title': '生信知识问答与模块推荐',
+      'hero.sub': '整理了一些蛋白组、修饰组常见分析模块的说明和问答示例，用 BM25 做检索问答，再按关键词和数据类型推荐模块。',
+      'hero.cta1': '试着问一句', 'hero.cta2': '看模块列表',
+      'stat.modules': '分析模块', 'stat.chunks': '文档片段', 'stat.skills': 'Skill 测试', 'stat.qa': '问答测试命中', 'stat.rec': '推荐测试命中',
+      'qa.eyebrow': 'KNOWLEDGE QA', 'qa.title': '知识问答',
+      'qa.sub': '下面内置了一些常见问题示例，问题和答案都写在前端脚本里，不会请求后端或大模型。',
+      'qa.chatTitle': '问答助手', 'qa.demoTag': '本地示例',
       'qa.placeholder': '输入问题，例如：Ratio 和 P value 有什么区别？', 'qa.send': '发送',
       'qa.samplesTitle': '试试这些问题',
-      'qa.routeTitle': 'Agent 路由规则',
-      'qa.route1': '知识问答：平台使用、结果解读',
+      'qa.routeTitle': '问题分流',
+      'qa.route1': '知识问答：结果解读、使用说明',
       'qa.route2': '模块推荐：按技术类型、输入输出匹配',
-      'qa.route3': 'Skill 评测：展示技能与测试用例',
+      'qa.route3': 'Skill 测试：技能列表与用例',
       'cat.all': '全部', 'cat.pre': '初分析', 'cat.std': '标准分析', 'cat.custom': '个性化',
       'modules.eyebrow': 'MODULE CATALOG', 'modules.title': '分析模块目录',
-      'modules.sub': '覆盖初分析、标准分析与 41 个个性化小工具，共 52 个模块；每个模块包含适用技术类型、输入与输出说明。',
+      'modules.sub': '整理了两类标准分析和 41 个个性化模块，共 52 个；每个模块写了适用技术类型、输入和输出。',
       'modules.searchPh': '搜索模块名称、关键词或技术类型…', 'modules.empty': '没有找到匹配的模块，换个关键词试试。',
       'skills.eyebrow': 'SKILL EVALUATION', 'skills.title': 'Skill 能力与测试',
-      'skills.sub': '把 Agent 能力拆成可测试的 Skill：每个 Skill 有明确的输入输出和一组测试用例，可一键运行并查看通过情况。',
+      'skills.sub': '把几个常用能力拆成 Skill，每个 Skill 带一组测试用例；点击运行可以看通过情况（数据是内置的）。',
       'skills.ev1': '模块推荐测试通过', 'skills.ev2': '结果解读测试通过', 'skills.ev3': '差异分析测试通过', 'skills.ev4': '后端接口单元测试通过',
-      'about.eyebrow': 'ABOUT', 'about.title': '关于这个系统',
-      'about.p1': '本项目以蛋白质组、修饰组等生信分析产品的真实交付场景为背景，搭建了一个轻量级的科研问答与模块推荐 Agent；知识库覆盖 52 个分析模块、结果解读 FAQ 与《生信分析百宝箱 2024》产品手册中的 56 个产品，用于帮助客户与交付人员理解平台使用方式、产品说明、解读分析结果并选择合适的小工具。',
-      'about.p2': '系统采用 FastAPI + Pydantic + BM25 检索 + DeepSeek API 的架构，内置轻量路由、模块目录、Skill 注册表与评测脚本；当前页面是纯前端静态演示，所有回答与推荐均在浏览器本地生成。',
-      'about.link1': '查看源码仓库', 'about.link2': '配套建库平台演示', 'about.stackTitle': '技术栈',
-      'footer.left': '生信 Agent 与科研问答系统 · 静态演示'
+      'about.eyebrow': 'ABOUT', 'about.title': '关于这个项目',
+      'about.p1': '这是个个人练习项目。平时查分析模块说明和结果解读比较费时间，就把常用文档整理成一个小型知识库，做了问答、模块推荐和几个 Skill 测试。',
+      'about.p2': '后端用 FastAPI，检索先用 jieba 分词加 BM25，再接 DeepSeek API 生成回答（没配 key 时退回抽取式回答）。这个仓库里的页面是纯静态的，只用整理好的模块目录和示例问答。',
+      'about.link1': '查看源码', 'about.stackTitle': '技术栈',
+      'footer.left': 'BioAgent 生信知识问答 · 个人项目'
     },
     en: {
-      brand: 'BioAgent · Research QA System',
+      brand: 'BioAgent',
       'nav.home': 'Home', 'nav.qa': 'Knowledge QA', 'nav.modules': 'Modules', 'nav.skills': 'Skills', 'nav.about': 'About',
-      'hero.badge': 'A research QA assistant for proteomics and multi-omics data',
-      'hero.title': 'Make bioinformatics results easier to understand',
-      'hero.sub': 'Built on knowledge retrieval (52 modules, result-interpretation FAQs and 56 products from the 2024 bioinformatics handbook), module catalog recommendation and a Skill test framework — answering platform, product and result-interpretation questions, recommending analysis modules, and validating capabilities with real test cases.',
-      'hero.cta1': 'Start asking', 'hero.cta2': 'Browse 52 modules',
-      'stat.modules': 'Analysis modules', 'stat.chunks': 'Knowledge chunks', 'stat.skills': 'Skill suites', 'stat.qa': 'QA eval hits', 'stat.rec': 'Recommendation hits',
-      'qa.eyebrow': 'KNOWLEDGE QA', 'qa.title': 'Research knowledge QA',
-      'qa.sub': 'Handles result interpretation, platform usage, module recommendation and Skill evaluation. This demo ships curated FAQs and local recommendation logic without calling a real LLM.',
-      'qa.chatTitle': 'BioAgent assistant', 'qa.demoTag': 'Static demo',
+      'hero.badge': 'Personal project · QA, module recommendation and Skill tests',
+      'hero.title': 'Bioinformatics Q&A and module lookup',
+      'hero.sub': 'A small personal project: notes and example Q&A for common proteomics analysis modules, with BM25 retrieval for Q&A and a simple scorer for module recommendations.',
+      'hero.cta1': 'Ask a question', 'hero.cta2': 'Browse modules',
+      'stat.modules': 'Analysis modules', 'stat.chunks': 'Doc chunks', 'stat.skills': 'Skill tests', 'stat.qa': 'QA tests passed', 'stat.rec': 'Recommendation tests passed',
+      'qa.eyebrow': 'KNOWLEDGE QA', 'qa.title': 'Knowledge Q&A',
+      'qa.sub': 'A few sample questions are built into this page. Questions and answers live in the front-end script; no backend or LLM is called here.',
+      'qa.chatTitle': 'Q&A helper', 'qa.demoTag': 'Local demo',
       'qa.placeholder': 'Ask a question, e.g. What do Ratio and P value mean?', 'qa.send': 'Send',
       'qa.samplesTitle': 'Try these questions',
-      'qa.routeTitle': 'Agent routing rules',
-      'qa.route1': 'Knowledge QA: platform usage and result interpretation',
+      'qa.routeTitle': 'Routing rules',
+      'qa.route1': 'Q&A: result reading and usage notes',
       'qa.route2': 'Module recommendation: match by tech type, inputs and outputs',
-      'qa.route3': 'Skill evaluation: show skills and test cases',
+      'qa.route3': 'Skill tests: skill list and test cases',
       'cat.all': 'All', 'cat.pre': 'Pre-analysis', 'cat.std': 'Standard analysis', 'cat.custom': 'Personalized',
       'modules.eyebrow': 'MODULE CATALOG', 'modules.title': 'Analysis module catalog',
-      'modules.sub': '52 modules across pre-analysis, standard analysis and 41 personalized tools, each with applicable technology types, inputs and outputs.',
+      'modules.sub': '52 modules in total: pre-analysis, standard analysis and 41 personalized tools, each with tech types, inputs and outputs.',
       'modules.searchPh': 'Search module name, keyword or tech type…', 'modules.empty': 'No matching modules. Try another keyword.',
       'skills.eyebrow': 'SKILL EVALUATION', 'skills.title': 'Skills and tests',
-      'skills.sub': 'Agent capabilities are split into testable Skills. Each Skill defines inputs/outputs and a test suite that can be run with one click.',
+      'skills.sub': 'A few common tasks are written as Skills, each with a set of test cases. Click run to see the result (built-in demo data).',
       'skills.ev1': 'Module recommendation tests passed', 'skills.ev2': 'Result reading tests passed', 'skills.ev3': 'Differential analysis tests passed', 'skills.ev4': 'Backend API unit tests passed',
-      'about.eyebrow': 'ABOUT', 'about.title': 'About this system',
-      'about.p1': 'Grounded in real delivery scenarios of proteomics and PTM analysis products, this project is a lightweight research QA and module recommendation agent. Its knowledge base covers 52 analysis modules, result-interpretation FAQs and 56 products from the 2024 Bioinformatics Handbook, helping customers and delivery engineers understand platform usage and products, interpret results and pick the right tools.',
-      'about.p2': 'It uses FastAPI + Pydantic + BM25 retrieval + DeepSeek API, with a lightweight router, module catalog, Skill registry and evaluation scripts. This page is a pure front-end static demo; all answers and recommendations are generated locally in the browser.',
-      'about.link1': 'View source on GitHub', 'about.link2': 'Build platform demo', 'about.stackTitle': 'Tech stack',
-      'footer.left': 'BioAgent · Research QA System · Static demo'
+      'about.eyebrow': 'ABOUT', 'about.title': 'About',
+      'about.p1': 'A personal side project. I often look up analysis module docs and result interpretation notes, so I put them into a small knowledge base with Q&A, module recommendation and a few Skill tests.',
+      'about.p2': 'The backend is FastAPI with jieba + BM25 retrieval and an optional DeepSeek API call (falls back to extractive answers without a key). The page in this repo is static and uses the built-in module list and sample Q&A.',
+      'about.link1': 'Source code', 'about.stackTitle': 'Tech stack',
+      'footer.left': 'BioAgent · Personal project'
     }
   };
   const T = I18N;
@@ -73,132 +73,132 @@
       keys: ['重复性', 'rsd', 'pcc', 'reproducib'],
       zh: {
         answer: '重复性分析通常用三种指标评估 3 次及以上重复实验的一致性：主成分分析 PCA、皮尔森相关系数 PCC 和相对标准偏差 RSD。PCC 绝对值越接近 1 说明样本间相关性越强；RSD 越小、箱线图越短，说明组内重复性越好。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '重复性分析' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '重复性分析' }]
       },
       en: {
         answer: 'Reproducibility analysis usually evaluates three or more replicates with three metrics: PCA, Pearson correlation coefficient (PCC) and relative standard deviation (RSD). A PCC closer to 1 means stronger correlation between samples; a smaller RSD (shorter boxplot) indicates better within-group reproducibility.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Reproducibility analysis' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Reproducibility analysis' }]
       }
     },
     {
       keys: ['判断阈值', '差异分析标准', 'ratio 大于', 'ratio >', 'differential threshold', 'threshold'],
       zh: {
         answer: '差异分析用实验组与对照组的相对信号比值 Ratio 衡量表达差异，并通过 3 次及以上重复计算 T-test p value；当 Ratio 大于指定阈值且 P value < 0.05 时，认为该蛋白或修饰位点显著差异。火山图横轴为 log2(Ratio)，纵轴为 -log10(P value)。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '差异分析' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '差异分析' }]
       },
       en: {
         answer: 'Differential analysis uses the relative signal ratio (Ratio) between experimental and control groups and computes a T-test p value from three or more replicates. A protein or site is significant when Ratio exceeds the chosen threshold and P value < 0.05. The volcano plot shows log2(Ratio) on the x-axis and -log10(P value) on the y-axis.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Differential analysis' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Differential analysis' }]
       }
     },
     {
       keys: ['完整n糖肽', '完整 n 糖肽', 'n糖肽', 'n-糖肽', 'glycopeptide'],
       zh: {
         answer: '完整 N 糖肽分析基于质谱 Raw 文件，使用 MSFragger 检测完整 N 糖肽并定量，对比 UniProt 区分已注释和新发现的糖基化位点；按糖链特征分为 5 类糖型（Paucimannose、High mannose、Complex-/hybrid、Fucosylated、Sialylated），再用 Glygen 预测糖型结构，并统计位点间糖型共发生与微观异质性。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '完整N糖肽修饰组学' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '完整N糖肽修饰组学' }]
       },
       en: {
         answer: 'Intact N-glycopeptide profiling starts from raw MS files, detects and quantifies intact N-glycopeptides with MSFragger, and compares against UniProt to separate known from novel glycosylation sites. Glycans are grouped into five classes (Paucimannose, High mannose, Complex-/hybrid, Fucosylated, Sialylated), structures are predicted with Glygen, and glycoform co-occurrence and micro-heterogeneity are summarized.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Intact N-glycopeptide profiling' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Intact N-glycopeptide profiling' }]
       }
     },
     {
       keys: ['ssgsea', 'gsea 和', 'gsea和', 'gsea 与', 'gsea and', 'between gsea', 'difference between gsea'],
       zh: {
         answer: 'GSEA 不依赖差异阈值，而是按比较组 Ratio 对所有蛋白排序，观察功能集在排序列表顶部（上调趋势）或底部（下调趋势）的富集；ssGSEA 则针对单个样本，先对表达值做秩次标准化，再用经验累积分布函数计算富集分数，基于 MSigDB 得到 NES、P 值或 FDR。',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: 'GSEA/ssGSEA分析' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: 'GSEA/ssGSEA分析' }]
       },
       en: {
         answer: 'GSEA does not rely on a differential threshold: it ranks all proteins by Ratio and tests whether a gene set is enriched at the top (up trend) or bottom (down trend) of the list. ssGSEA works on individual samples by rank-normalizing expression values and computing enrichment scores from the empirical cumulative distribution, using MSigDB to obtain NES, P value or FDR.',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: 'GSEA/ssGSEA' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: 'GSEA/ssGSEA' }]
       }
     },
     {
       keys: ['可药性', 'druggability', 'protac'],
       zh: {
         answer: '蛋白可药性指蛋白质与药物分子结合并发挥治疗作用的能力。可药性分析基于机器学习模型，整合 15 个数据库资源的 324 个可药性特征，预测人外显子组编码蛋白的可药性，并给出小分子 / 抗体 / PROTAC 的可药性预测与打分。',
-        citations: [{ source: 'handbook/05_conjoint_analyses.md', section: '蛋白靶点的可药性分析' }]
+        citations: [{ source: 'guides/05_conjoint_analyses.md', section: '蛋白靶点的可药性分析' }]
       },
       en: {
         answer: 'Protein druggability is the ability of a protein to bind drug molecules and produce a therapeutic effect. Druggability analysis uses a machine-learning model integrating 324 druggability features from 15 database resources to predict druggability of proteins encoded by the human exome, with scores for small molecules, antibodies and PROTACs.',
-        citations: [{ source: 'handbook/05_conjoint_analyses.md', section: 'Protein target druggability' }]
+        citations: [{ source: 'guides/05_conjoint_analyses.md', section: 'Protein target druggability' }]
       }
     },
     {
       keys: ['wgcna', '共表达网络', 'co-expression'],
       zh: {
         answer: 'WGCNA 是加权基因共表达网络分析，用于描述不同样本间基因/蛋白的关联模式，鉴定高度协同变化的基因集，并结合表型寻找候选生物标志物或治疗靶点。分析先筛选软阈值使网络符合无尺度分布，再把表达模式相似的基因归为模块并做模块-表型关联和功能富集；一般需要超过 15 个样本，20 个以上更稳定。',
-        citations: [{ source: 'handbook/05_conjoint_analyses.md', section: 'WGCNA分析' }]
+        citations: [{ source: 'guides/05_conjoint_analyses.md', section: 'WGCNA分析' }]
       },
       en: {
         answer: 'WGCNA (weighted gene co-expression network analysis) describes association patterns among genes or proteins across samples, identifies highly co-regulated gene sets and links them to phenotypes for candidate biomarkers or therapeutic targets. It selects a soft threshold for scale-free topology, groups similar expression patterns into modules, and runs module-phenotype and functional enrichment analyses; more than 15 samples are required and 20+ are more stable.',
-        citations: [{ source: 'handbook/05_conjoint_analyses.md', section: 'WGCNA analysis' }]
+        citations: [{ source: 'guides/05_conjoint_analyses.md', section: 'WGCNA analysis' }]
       }
     },
     {
       keys: ['宏蛋白定量', '宏蛋白组学', 'metaproteome quantification'],
       zh: {
         answer: '宏蛋白定量组学用非标定量与质谱技术对微生物群落全部蛋白质进行大规模鉴定和定量，并用 Unipept 预测肽段对应的物种分类信息、Krona 做物种注释可视化，再基于物种水平定量评估多样性和 LefSe 寻找组间显著差异微生物。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '宏蛋白定量组学' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '宏蛋白定量组学' }]
       },
       en: {
         answer: 'Metaproteome quantification profiles and quantifies the whole protein complement of microbial communities using label-free LC-MS/MS. Unipept predicts taxonomic assignments of peptides, Krona visualizes species composition, and species-level quantification supports diversity assessment and LefSe analysis for differentially abundant microbes.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Metaproteome quantification' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Metaproteome quantification' }]
       }
     },
     {
       keys: ['分泌蛋白', 'signalp', 'secreted protein'],
       zh: {
         answer: '分泌蛋白预测分为经典与非经典分泌蛋白：经典分泌蛋白使用 SignalP 软件结合 UniProt 蛋白 Keywords 预测；非经典分泌蛋白基于 GO Cellular Component 注释和 SecretomeP 软件预测，非经典预测物种限制为哺乳动物。',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: '分泌蛋白预测' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: '分泌蛋白预测' }]
       },
       en: {
         answer: 'Secretion prediction covers classical and non-classical secreted proteins. Classical secreted proteins are predicted with SignalP and UniProt protein keywords; non-classical secreted proteins are predicted from GO Cellular Component annotation and SecretomeP, limited to mammalian species.',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: 'Secreted protein prediction' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: 'Secreted protein prediction' }]
       }
     },
     {
       keys: ['生存分析', 'kaplan', 'cox 回归', 'survival analysis'],
       zh: {
         answer: '生存分析研究影响因素与生存时间及临床结局的关系，需要包含生存时间和生存状态的临床数据，样本量不少于 50 例。Kaplan-Meier 曲线用于单因素分组比较（按蛋白表达量、临床亚型或分子分型），Cox 比例风险回归可同时分析多个因素，森林图中 HR > 1 倾向风险因素，HR < 1 倾向保护因素。',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: '生存分析' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: '生存分析' }]
       },
       en: {
         answer: 'Survival analysis studies how factors relate to survival time and clinical outcome; it requires clinical data with survival time and status and at least 50 samples. Kaplan-Meier curves compare groups defined by protein level, clinical subtype or molecular subtype, while Cox proportional hazards regression tests multiple factors at once — HR > 1 suggests a risk factor and HR < 1 a protective factor.',
-        citations: [{ source: 'handbook/04_analysis_module.md', section: 'Survival analysis' }]
+        citations: [{ source: 'guides/04_analysis_module.md', section: 'Survival analysis' }]
       }
     },
     {
       keys: ['fisher', '检验方法', 'fold enrichment', '功能富集分析', 'functional enrichment'],
       zh: {
         answer: '功能富集分析采用 Fisher 精确检验判断功能集在差异蛋白中是否显著富集，功能集包括 GO、KEGG、蛋白结构域、Reactome 和 WikiPathways（Reactome 与 WikiPathways 仅针对人和小鼠）；结果用富集程度 Fold enrichment 和富集显著性 P value 描述，P value < 0.05 认为具有统计学意义。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '功能富集分析' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '功能富集分析' }]
       },
       en: {
         answer: 'Functional enrichment uses Fisher exact test to determine whether a functional set is significantly enriched among differential proteins. Sets include GO, KEGG, protein domains, Reactome and WikiPathways (the latter two for human and mouse only). Results are described by fold enrichment and P value; P value < 0.05 is considered statistically significant.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Functional enrichment analysis' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Functional enrichment analysis' }]
       }
     },
     {
       keys: ['q分类', 'q 分类', '单比较组', 'q classification'],
       zh: {
         answer: '单比较组 Q 分类分析提供 m 与 n 两个差异阈值（m > n），将差异倍数分为 Q1（0~1/m）、Q2（1/m~1/n）、Q3（n~m）、Q4（>m）四类，再分别对每个 Q 分类中的蛋白做 GO、KEGG、Domain、WikiPathways 和 Reactome 功能富集与聚类分析。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '单比较组Q分类分析' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '单比较组Q分类分析' }]
       },
       en: {
         answer: 'Single-comparison Q classification uses two fold-change thresholds m and n (m > n) to split proteins into Q1 (0–1/m), Q2 (1/m–1/n), Q3 (n–m) and Q4 (>m), then runs GO, KEGG, Domain, WikiPathways and Reactome enrichment plus clustering for each Q class.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'Single-comparison Q classification' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'Single-comparison Q classification' }]
       }
     },
     {
       keys: ['motif', 'motif-x', '基序'],
       zh: {
         answer: '修饰位点 Motif 分析使用 Motif-x 预测潜在基序：取修饰位点上下游各 10 个氨基酸（磷酸化为各 6 个）的肽段序列，与物种全部潜在修饰位点的背景序列比较；当特征序列中鉴定到的修饰位点数 > 20 且 p < 1e-6 时视为一种基序，并用 logo 图展示。',
-        citations: [{ source: 'handbook/01_standard_report.md', section: '修饰位点Motif分析' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: '修饰位点Motif分析' }]
       },
       en: {
         answer: 'PTM motif analysis uses Motif-x to predict enriched motifs from ±10 residues around modification sites (±6 for phosphorylation) against a background of all potential modification sites in the species. A motif is called when the signature contains more than 20 identified sites with p < 1e-6, and is displayed as a sequence logo.',
-        citations: [{ source: 'handbook/01_standard_report.md', section: 'PTM motif analysis' }]
+        citations: [{ source: 'guides/01_standard_report.md', section: 'PTM motif analysis' }]
       }
     },
     {
@@ -246,20 +246,20 @@
       }
     },
     {
-      keys: ['上传', '输入数据', '云平台', 'upload', 'input file', 'cloud platform', 'css'],
+      keys: ['上传', '输入数据', '上传文件', 'upload', 'input file'],
       zh: {
-        answer: '云平台流程：登录 CSS → 进入云平台 → 选择分析模块（初分析、标准分析或个性化）→ 上传输入文件并填写分组信息 → 设置参数 → 提交任务 → 查看/下载结果。上传前检查：文件格式（txt/xlsx）、列名与模板一致、样本名不重复、分组文件与 MS 表样本一致。',
-        citations: [{ source: 'platform/cloud_platform_faq.md', section: '1. 平台整体流程' }]
+        answer: '一般分析流程：选择分析模块 → 上传输入文件并填写分组信息 → 设置参数 → 提交任务 → 查看或下载结果。上传前检查：文件格式（txt/xlsx）、列名与模板一致、样本名不重复、分组文件与 MS 表样本一致。',
+        citations: [{ source: 'guides/analysis_workflow.md', section: '1. 分析流程' }]
       },
       en: {
-        answer: 'Cloud platform workflow: log in to CSS → open the cloud platform → choose an analysis module (pre-analysis, standard or personalized) → upload input files and fill in group information → set parameters → submit the job → view/download results. Before uploading, check file format (txt/xlsx), column names against the template, unique sample names, and that the group file matches samples in the MS table.',
-        citations: [{ source: 'platform/cloud_platform_faq.md', section: '1. Platform workflow' }]
+        answer: 'Typical workflow: choose an analysis module → upload input files and fill in group information → set parameters → submit the job → view or download results. Before uploading, check file format (txt/xlsx), column names against the template, unique sample names, and that the group file matches samples in the MS table.',
+        citations: [{ source: 'guides/analysis_workflow.md', section: '1. Workflow' }]
       }
     },
     {
       keys: ['重复', '几个重复', 'replicate', 'biological replicate'],
       zh: {
-        answer: '建议每组至少 3 个生物学重复。少于 3 个时统计检验不稳定，平台会提示重复不足；技术重复不能替代生物学重复。',
+        answer: '建议每组至少 3 个生物学重复。少于 3 个时统计检验不稳定；技术重复不能替代生物学重复。',
         citations: [{ source: 'platform/cloud_platform_faq.md', section: 'Q：每组最少需要几个重复？' }]
       },
       en: {
@@ -270,7 +270,7 @@
     {
       keys: ['哪些模块', '模块列表', '有哪些模块', 'module list', 'available modules', 'which modules', 'how many modules'],
       zh: {
-        answer: '平台模块分三类：初分析（pre_analysis、pipeline_ident、pipeline_quant、pre_Rplot）、标准分析（diff_statistics、functional_annotation、functional_classification、PPI、Q_classification、repeat_analysis、std_Rplot）、个性化分析（Enrich、GSEA、CIBERSORT、survival、WGCNA、PTR、Kinase_Analysis、Molecular_Dynamics 等 40+ 个），共 52 个模块。',
+        answer: '模块分三类：初分析（pre_analysis、pipeline_ident、pipeline_quant、pre_Rplot）、标准分析（diff_statistics、functional_annotation、functional_classification、PPI、Q_classification、repeat_analysis、std_Rplot）、个性化分析（Enrich、GSEA、CIBERSORT、survival、WGCNA、PTR、Kinase_Analysis、Molecular_Dynamics 等 40+ 个），共 52 个模块。',
         citations: [{ source: 'data/platform/modules.json', section: '模块目录' }]
       },
       en: {
@@ -490,8 +490,8 @@
       return { role: 'agent', route: 'kb_qa', text: cur.answer, citations: cur.citations };
     }
     return { role: 'agent', route: 'kb_qa', text: lang === 'en'
-      ? 'This static demo only includes a curated set of FAQs. In the full backend, questions are answered by BM25 retrieval over the knowledge base plus the DeepSeek API, with source citations. Try one of the sample questions on the right.'
-      : '当前静态演示只内置了精选 FAQ。完整后端会先通过 BM25 检索知识库，再结合 DeepSeek API 生成带引用来源的回答。可以先试试右侧的示例问题。', citations: [] };
+      ? 'This page only includes a few sample Q&As. The full backend runs BM25 retrieval first and then calls DeepSeek to generate an answer with sources. Try one of the sample questions.'
+      : '这个页面只内置了一些常见问答示例。完整后端会先用 BM25 检索，再调用 DeepSeek 生成回答并附上出处。可以先试试旁边的示例问题。', citations: [] };
   }
 
   function renderMessages() {
@@ -499,8 +499,8 @@
     box.innerHTML = '';
     // welcome
     const welcome = lang === 'en'
-      ? 'Hello! I am the BioAgent research assistant. You can ask about result interpretation, platform usage, or which analysis module fits your data.'
-      : '你好！我是生信 Agent 与科研问答系统助手。你可以问我结果解读、云平台使用问题，或者描述你的数据和目标，我会推荐合适的分析模块。';
+      ? 'Hi, this is a small bioinformatics Q&A and module recommendation demo. Ask about result interpretation or usage notes, or describe your data and I will try to suggest modules.'
+      : '你好，这里是一个生信知识问答和模块推荐的小示例。可以问结果解读、使用说明，或者描述你的数据和需求，我会试着推荐模块。';
     box.appendChild(msgEl({ role: 'agent', route: 'kb_qa', text: welcome }));
     messages.forEach((m) => box.appendChild(msgEl(m)));
     box.scrollTop = box.scrollHeight;
