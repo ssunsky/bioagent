@@ -8,8 +8,8 @@
     zh: {
       brand: '生信 Agent 与科研问答系统',
       'nav.home': '首页', 'nav.qa': '知识问答', 'nav.modules': '分析模块', 'nav.skills': 'Skill 评测', 'nav.about': '关于',
-      'hero.badge': '面向蛋白组 / 修饰组 / 转录组 / 代谢组的科研问答 Agent',
-      'hero.title': '让生信分析结果<br>更容易被读懂、被复用',
+      'hero.badge': '面向蛋白组与修饰组等组学数据的科研问答助手',
+      'hero.title': '让生信分析结果更容易被读懂',
       'hero.sub': '基于知识库检索、模块目录推荐与 Skill 测试框架，回答平台使用与结果解读问题，推荐合适的分析模块，并用真实测试用例验证能力。',
       'hero.cta1': '开始提问', 'hero.cta2': '浏览 52 个分析模块',
       'stat.modules': '分析模块', 'stat.chunks': '知识库片段', 'stat.skills': 'Skill 测试集', 'stat.qa': '问答评测命中', 'stat.rec': '推荐评测命中',
@@ -38,8 +38,8 @@
     en: {
       brand: 'BioAgent · Research QA System',
       'nav.home': 'Home', 'nav.qa': 'Knowledge QA', 'nav.modules': 'Modules', 'nav.skills': 'Skills', 'nav.about': 'About',
-      'hero.badge': 'A research QA agent for proteomics, PTM, transcriptomics and metabolomics',
-      'hero.title': 'Make bioinformatics results<br>easier to understand and reuse',
+      'hero.badge': 'A research QA assistant for proteomics and multi-omics data',
+      'hero.title': 'Make bioinformatics results easier to understand',
       'hero.sub': 'Built on knowledge retrieval, module catalog recommendation and a Skill test framework — answering platform and result-interpretation questions, recommending analysis modules, and validating capabilities with real test cases.',
       'hero.cta1': 'Start asking', 'hero.cta2': 'Browse 52 modules',
       'stat.modules': 'Analysis modules', 'stat.chunks': 'Knowledge chunks', 'stat.skills': 'Skill suites', 'stat.qa': 'QA eval hits', 'stat.rec': 'Recommendation hits',
@@ -373,7 +373,7 @@
     wrap.className = 'msg ' + (m.role === 'user' ? 'user' : 'agent');
     const av = document.createElement('div');
     av.className = 'avatar';
-    av.textContent = m.role === 'user' ? (lang === 'en' ? 'U' : '我') : '🧬';
+    if (m.role === 'user') av.textContent = lang === 'en' ? 'U' : '我'; else av.innerHTML = '<img src="logo.svg" alt="logo">';
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
     if (m.role === 'user') {
