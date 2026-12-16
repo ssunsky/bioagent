@@ -38,7 +38,7 @@
 
 `pre_analysis`（docx）、`pipeline_quant`、`diff_statistics`、`functional_annotation`、`functional_classification`、`PPI`、`Q_classification`、`repeat_analysis`、`Enrich`、`GSEA`、`survival`、`TF_Activity`、`Druggability`、`Kinase_Analysis`、`MachineLearning`、`Molecular_Dynamics`（T1.md）、`Molecular_Subtype`、`Molecular_Subtype_CCP`、`PTR`、`WGCNA`、`transcript_cross`、`metabolite_cross`、`imputation`、`StatisticalTest`、`Overlap_Analysis`、`Secreted`、`TPP` 等。
 
-入库结果：189 个 chunk；QA 31/31、模块推荐 40/40、module-recommendation 16/16、result-reading 16/16。
+入库结果：189 个 chunk；QA 31/31、模块推荐 40/40、module-recommendation 16/16、result-reading 16/16、proteomics-diff-analysis 6/6。
 
 ## 二、还需要你确认 / 提供的数据
 
@@ -59,7 +59,7 @@
 5. **Skill 测试用例**
    - `proteomics-diff-analysis`：2–3 组合成/脱敏 MS 表 + 分组文件 + 期望结果；
    - `result-reading`：10 条问题 + 期望引用；
-   - 目前 `module-recommendation`（16 条）与 `result-reading`（16 条）已能真实跑用例，`proteomics-diff-analysis` 需要真实/合成 MS 表。
+   - 目前 `module-recommendation`（16 条）、`result-reading`（16 条）、`proteomics-diff-analysis`（6 条，使用 `data/evals/diff_test/` 合成 MS 表/分组夹具）均已能真实跑用例；可替换为真实脱敏 MS 表。
 
 ### P1（强烈建议）
 

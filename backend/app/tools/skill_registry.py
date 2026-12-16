@@ -54,6 +54,40 @@ def run_skill_tests(name: str) -> dict | None:
             })
             if ok:
                 passed += 1
+        elif name == "proteomics-diff-analysis" and case.get("type") == "diff":
+            from app.tools.diff_analysis import analyze
+
+            fixture_dir = PROJECT_ROOT / "data" / "evals" / "diff_test"
+            kwargs = {
+                "ms_path": fixture_dir / case["ms"],
+                "repeat_path": fixture_dir / case["repeat"],
+                "group_a": case["group_a"],
+                "group_b": case["group_b"],
+            }
+            if "fc" in case:
+                kwargs["fc"] = case["fc"]
+            res = analyze(**kwargs)
+            exp = case.get("expect", {})
+            ok = True
+            for key, want in exp.items():
+                if key == "ok":
+                    ok = ok and (res.get("ok") == want)
+                elif key.startswith("min_"):
+                    ok = ok and ((res.get(key[4:]) or 0) >= want)
+                elif key.startswith("max_"):
+                    ok = ok and ((res.get(key[4:]) or 0) <= want)
+                elif key == "error":
+                    ok = ok and (res.get("error") == want)
+                elif key == "missing":
+                    ok = ok and (want in (res.get("missing") or []))
+            results.append({
+                "name": case["name"],
+                "status": "passed" if ok else "failed",
+                "expected": exp,
+                "actual": {k: res.get(k) for k in ("ok", "error", "missing", "up", "down", "filtered_missing")},
+            })
+            if ok:
+                passed += 1
         else:
             status = case.get("status", "manual")
             results.append({

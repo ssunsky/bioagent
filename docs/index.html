@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生信 Agent 与科研问答系统 · 静态演示</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #14213d;
+      --muted: #667085;
+      --primary: #1f6feb;
+      --primary-dark: #1557b0;
+      --border: #e4e7ec;
+      --assistant: #f2f4f7;
+      --ok: #067647;
+      --warn: #b54708;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 40px; }
+    header h1 { margin: 0; font-size: 24px; letter-spacing: .2px; }
+    header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .tab { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { margin-top: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(16,24,40,.06); overflow: hidden; }
+    .messages { height: 56vh; min-height: 340px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .msg { max-width: 88%; line-height: 1.65; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
+    .msg.assistant { align-self: flex-start; background: var(--assistant); padding: 12px 14px; border-radius: 14px 14px 14px 4px; width: 88%; }
+    .route-badge { display: inline-block; font-size: 11px; color: var(--primary-dark); background: #e8f0fe; border-radius: 999px; padding: 2px 8px; margin-bottom: 8px; }
+    .cites { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid #d0d5dd; color: var(--muted); font-size: 12px; list-style: none; }
+    .cites li { margin: 3px 0; }
+    .recs { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .rec { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .rec b { color: var(--primary-dark); }
+    .rec small { color: var(--muted); }
+    .skills { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .skill { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .empty { color: var(--muted); font-size: 14px; }
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+    .chip { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer; transition: .15s; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .composer { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: #fbfcfe; }
+    textarea { flex: 1; resize: none; height: 46px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; font-family: inherit; outline: none; }
+    textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,111,235,.12); }
+    button.send { border: 0; background: var(--primary); color: #fff; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button.send:hover { background: var(--primary-dark); }
+    button.send:disabled { opacity: .5; cursor: not-allowed; }
+    .status { color: var(--muted); font-size: 12px; padding: 0 20px 10px; }
+    .panel { padding: 18px 20px; font-size: 14px; line-height: 1.7; }
+    .panel pre { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow: auto; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>生信 Agent 与科研问答系统</h1>
+      <p>生信智能客服 · 知识库问答 · 分析模块推荐 · Agent / Skill 评测</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-mode="chat">智能对话</button>
+      <button class="tab" data-mode="catalog">模块目录</button>
+      <button class="tab" data-mode="skills">Skill 评测</button>
+    </div>
+
+    <section id="chatView" class="card">
+      <div id="messages" class="messages">
+        <div class="empty">你好，我是生信 Agent 与科研问答系统助手。可以问我平台操作、参数含义、结果解读，也可以让我推荐分析模块或测试 Skill。</div>
+      </div>
+      <div class="samples">
+        <button class="chip">差异蛋白表里的 Ratio 和 P value 怎么用？</button>
+        <button class="chip">GSEA 结果里 NES 为负说明什么？</button>
+        <button class="chip">我有 TMT 定量表，想做差异分析并出火山图</button>
+        <button class="chip">差异蛋白想做 GO 和 KEGG 富集，出气泡图</button>
+        <button class="chip">测试一下 module-recommendation 这个 skill</button>
+      </div>
+      <div id="status" class="status"></div>
+      <div class="composer">
+        <textarea id="input" placeholder="输入你的问题，Enter 发送，Shift+Enter 换行…"></textarea>
+        <button id="send" class="send">发送</button>
+      </div>
+    </section>
+
+    <section id="catalogView" class="card" style="display:none">
+      <div id="catalogPanel" class="panel">加载中…</div>
+    </section>
+
+    <section id="skillsView" class="card" style="display:none">
+      <div id="skillsPanel" class="panel">加载中…</div>
+    </section>
+  </div>
+
+  <script src="mock-api.js"></script>
+<script>
+    const API = window.location.origin;
+    const messagesEl = document.getElementById("messages");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("send");
+    const statusEl = document.getElementById("status");
+
+    const ROUTE_LABEL = { kb_qa: "知识问答", tool_recommend: "模块推荐", skill: "Skill 评测" };
+
+    function el(tag, cls, text) {
+      const d = document.createElement(tag);
+      if (cls) d.className = cls;
+      if (text !== undefined) d.textContent = text;
+      return d;
+    }
+
+    function addMessage(role, text, extra) {
+      const div = el("div", "msg " + role);
+      if (extra && extra.route) {
+        div.appendChild(el("div", "route-badge", "意图：" + (ROUTE_LABEL[extra.route] || extra.route)));
+      }
+      div.appendChild(document.createTextNode(text));
+      if (extra && extra.recommendations && extra.recommendations.length) {
+        const box = el("div", "recs");
+        extra.recommendations.forEach((r) => {
+          const card = el("div", "rec");
+          card.appendChild(el("b", "", (r.title || r.name || "") + "（" + (r.name || "") + "）"));
+          card.appendChild(document.createElement("br"));
+          card.appendChild(el("small", "", (r.category || "") + " · " + (r.description || "")));
+          if (r.reason) { card.appendChild(document.createElement("br")); card.appendChild(el("small", "", "理由：" + r.reason)); }
+          box.appendChild(card);
+        });
+        div.appendChild(box);
+      }
+      if (extra && extra.skills && extra.skills.length) {
+        const box = el("div", "skills");
+        extra.skills.forEach((s) => {
+          box.appendChild(el("div", "skill", (s.title || s.name) + "（" + s.name + "）· " + (s.status || "") + " · " + (s.description || "")));
+        });
+        div.appendChild(box);
+      }
+      if (extra && extra.citations && extra.citations.length) {
+        const ul = el("ul", "cites");
+        extra.citations.forEach((c) => {
+          ul.appendChild(el("li", "", "依据：" + c.source + (c.section ? " · " + c.section : "")));
+        });
+        div.appendChild(ul);
+      }
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function send(text) {
+      const question = (text || inputEl.value).trim();
+      if (!question || sendBtn.disabled) return;
+      inputEl.value = "";
+      addMessage("user", question);
+      sendBtn.disabled = true;
+      statusEl.textContent = "正在处理…";
+      try {
+        const resp = await fetch(API + "/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: question }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || ("HTTP " + resp.status));
+        addMessage("assistant", data.answer, data);
+        statusEl.textContent = "";
+      } catch (err) {
+        addMessage("assistant", "请求失败：" + err.message + "。请确认后端已启动。");
+        statusEl.textContent = "";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    sendBtn.addEventListener("click", () => send());
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+    });
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => send(chip.textContent)));
+
+    // Tabs
+    const views = { chat: document.getElementById("chatView"), catalog: document.getElementById("catalogView"), skills: document.getElementById("skillsView") };
+    async function loadCatalog() {
+      const panel = document.getElementById("catalogPanel");
+      try {
+        const resp = await fetch(API + "/api/tools/catalog");
+        const data = await resp.json();
+        panel.innerHTML = "";
+        const h = el("div", "", "共 " + data.length + " 个分析模块：");
+        panel.appendChild(h);
+        data.forEach((m) => {
+          const card = el("div", "rec");
+          card.style.marginTop = "8px";
+          card.appendChild(el("b", "", (m.title || m.name) + "（" + m.name + "）"));
+          card.appendChild(document.createElement("br"));
+          card.appendChild(el("small", "", "适用：" + (m.tech_types || []).join(" / ")));
+          card.appendChild(document.createElement("br"));
+          card.appendChild(el("small", "", "输入：" + (m.inputs || []).join("、") + " ｜ 输出：" + (m.outputs || []).join("、")));
+          panel.appendChild(card);
+        });
+      } catch (e) { panel.textContent = "加载失败：" + e.message; }
+    }
+    async function loadSkills() {
+      const panel = document.getElementById("skillsPanel");
+      try {
+        const resp = await fetch(API + "/api/skills");
+        const data = await resp.json();
+        panel.innerHTML = "";
+        data.forEach((s) => {
+          const card = el("div", "skill");
+          card.style.marginTop = "8px";
+          card.appendChild(el("b", "", (s.title || s.name) + "（" + s.name + "）"));
+          card.appendChild(el("small", "", " · " + (s.status || "") + " · " + (s.description || "")));
+          card.appendChild(document.createElement("br"));
+          const btn = el("button", "chip", "运行测试");
+          btn.addEventListener("click", async () => {
+            const r = await fetch(API + "/api/skills/" + encodeURIComponent(s.name) + "/test", { method: "POST" });
+            const d = await r.json();
+            alert((d.title || d.skill) + "：" + d.passed + "/" + d.total + " passed\n" + d.results.map(x => x.name + "：" + x.status).join("\n"));
+          });
+          card.appendChild(btn);
+          panel.appendChild(card);
+        });
+      } catch (e) { panel.textContent = "加载失败：" + e.message; }
+    }
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.dataset.mode;
+        Object.entries(views).forEach(([k, v]) => { v.style.display = k === mode ? "" : "none"; });
+        if (mode === "catalog") loadCatalog();
+        if (mode === "skills") loadSkills();
+      });
+    });
+  </script>
+</body>
+</html>

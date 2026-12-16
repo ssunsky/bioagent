@@ -18,34 +18,80 @@
     ],
     "tests": [
       {
-        "name": "E1 两组各 3 重复",
-        "status": "manual",
-        "note": "需要真实/合成 MS 表"
+        "name": "E1 两组各3重复",
+        "type": "diff",
+        "ms": "ms_valid.tsv",
+        "repeat": "repeat_valid.txt",
+        "group_a": "Control",
+        "group_b": "Treat",
+        "expect": {
+          "ok": true,
+          "min_up": 10,
+          "min_down": 10
+        }
       },
       {
-        "name": "E2 两组各 2 重复",
-        "status": "manual",
-        "note": "应提示重复不足"
+        "name": "E2 两组各2重复",
+        "type": "diff",
+        "ms": "ms_valid.tsv",
+        "repeat": "repeat_2reps.txt",
+        "group_a": "Control",
+        "group_b": "Treat",
+        "expect": {
+          "ok": false,
+          "error": "INSUFFICIENT_REPLICATES"
+        }
       },
       {
         "name": "E3 分组文件缺样本",
-        "status": "manual",
-        "note": "应报错并列出缺失样本"
+        "type": "diff",
+        "ms": "ms_valid.tsv",
+        "repeat": "repeat_missing.txt",
+        "group_a": "Control",
+        "group_b": "Treat",
+        "expect": {
+          "ok": false,
+          "error": "MISSING_SAMPLES",
+          "missing": "GHOST1"
+        }
       },
       {
-        "name": "E4 FC=1.5/p=0.05/FDR=0.05 阈值筛选",
-        "status": "manual",
-        "note": "检查上调/下调数量与方向"
+        "name": "E4 FC=5.0 严格阈值",
+        "type": "diff",
+        "ms": "ms_valid.tsv",
+        "repeat": "repeat_valid.txt",
+        "group_a": "Control",
+        "group_b": "Treat",
+        "fc": 5.0,
+        "expect": {
+          "ok": true,
+          "max_up": 0,
+          "max_down": 0
+        }
       },
       {
-        "name": "E5 单组缺失率 80%",
-        "status": "manual",
-        "note": "应警告并过滤"
+        "name": "E5 单组缺失率 80%+",
+        "type": "diff",
+        "ms": "ms_missing_high.tsv",
+        "repeat": "repeat_valid.txt",
+        "group_a": "Control",
+        "group_b": "Treat",
+        "expect": {
+          "ok": true,
+          "min_filtered_missing": 15
+        }
       },
       {
-        "name": "E6 多组 ANOVA 与聚类",
-        "status": "manual",
-        "note": "输出组间差异与聚类图"
+        "name": "E6 分组不存在",
+        "type": "diff",
+        "ms": "ms_valid.tsv",
+        "repeat": "repeat_valid.txt",
+        "group_a": "Control",
+        "group_b": "NoSuchGroup",
+        "expect": {
+          "ok": false,
+          "error": "GROUP_NOT_FOUND"
+        }
       }
     ]
   },

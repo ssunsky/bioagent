@@ -27,6 +27,8 @@ data/evals/*
 !data/evals/.gitkeep
 !data/evals/qa_cases.jsonl
 !data/evals/recommend_cases.jsonl
+!data/evals/diff_test/
+!data/evals/diff_test/**
 
 # OS / editor
 .DS_Store
