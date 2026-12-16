@@ -4,8 +4,9 @@
 
 ## 在线演示
 
-- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 示例问答）：https://ssunsky.github.io/bio-db-platform-demo/bioagent/
+- 静态演示（GitHub Pages，内置 52 个模块 / 3 个 Skill / 示例问答，支持中英文切换，默认中文）：https://ssunsky.github.io/bio-db-platform-demo/bioagent/
 - 本地预览：`cd docs && python -m http.server 8080`
+- 演示页面结构：`docs/index.html` + `docs/styles.css` + `docs/app.js` + `docs/data.js`（纯前端，不调用真实大模型）
 
 ## 功能
 

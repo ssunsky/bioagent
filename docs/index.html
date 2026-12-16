@@ -1,238 +1,164 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>生信 Agent 与科研问答系统 · 静态演示</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #14213d;
-      --muted: #667085;
-      --primary: #1f6feb;
-      --primary-dark: #1557b0;
-      --border: #e4e7ec;
-      --assistant: #f2f4f7;
-      --ok: #067647;
-      --warn: #b54708;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 40px; }
-    header h1 { margin: 0; font-size: 24px; letter-spacing: .2px; }
-    header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-    .tabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-    .tab { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card { margin-top: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(16,24,40,.06); overflow: hidden; }
-    .messages { height: 56vh; min-height: 340px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .msg { max-width: 88%; line-height: 1.65; font-size: 14px; white-space: pre-wrap; }
-    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 14px 14px 4px 14px; }
-    .msg.assistant { align-self: flex-start; background: var(--assistant); padding: 12px 14px; border-radius: 14px 14px 14px 4px; width: 88%; }
-    .route-badge { display: inline-block; font-size: 11px; color: var(--primary-dark); background: #e8f0fe; border-radius: 999px; padding: 2px 8px; margin-bottom: 8px; }
-    .cites { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid #d0d5dd; color: var(--muted); font-size: 12px; list-style: none; }
-    .cites li { margin: 3px 0; }
-    .recs { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .rec { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
-    .rec b { color: var(--primary-dark); }
-    .rec small { color: var(--muted); }
-    .skills { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .skill { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
-    .empty { color: var(--muted); font-size: 14px; }
-    .samples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
-    .chip { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer; transition: .15s; }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .composer { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: #fbfcfe; }
-    textarea { flex: 1; resize: none; height: 46px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; font-family: inherit; outline: none; }
-    textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,111,235,.12); }
-    button.send { border: 0; background: var(--primary); color: #fff; padding: 0 20px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    button.send:hover { background: var(--primary-dark); }
-    button.send:disabled { opacity: .5; cursor: not-allowed; }
-    .status { color: var(--muted); font-size: 12px; padding: 0 20px 10px; }
-    .panel { padding: 18px 20px; font-size: 14px; line-height: 1.7; }
-    .panel pre { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow: auto; font-size: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生信 Agent 与科研问答系统</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>生信 Agent 与科研问答系统</h1>
-      <p>生信智能客服 · 知识库问答 · 分析模块推荐 · Agent / Skill 评测</p>
-    </header>
 
-    <div class="tabs">
-      <button class="tab active" data-mode="chat">智能对话</button>
-      <button class="tab" data-mode="catalog">模块目录</button>
-      <button class="tab" data-mode="skills">Skill 评测</button>
+<header class="topbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <span class="logo">&#129514;</span>
+      <span data-i18n="brand">生信 Agent 与科研问答系统</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home" data-i18n="nav.home">首页</a>
+      <a href="#qa" data-i18n="nav.qa">知识问答</a>
+      <a href="#modules" data-i18n="nav.modules">分析模块</a>
+      <a href="#skills" data-i18n="nav.skills">Skill 评测</a>
+      <a href="#about" data-i18n="nav.about">关于</a>
+    </nav>
+    <div class="nav-right">
+      <button id="langBtn" class="lang-btn" type="button" title="切换语言 / Switch language">EN</button>
+      <a class="github-btn" href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener">GitHub</a>
     </div>
-
-    <section id="chatView" class="card">
-      <div id="messages" class="messages">
-        <div class="empty">你好，我是生信 Agent 与科研问答系统助手。可以问我平台操作、参数含义、结果解读，也可以让我推荐分析模块或测试 Skill。</div>
-      </div>
-      <div class="samples">
-        <button class="chip">差异蛋白表里的 Ratio 和 P value 怎么用？</button>
-        <button class="chip">GSEA 结果里 NES 为负说明什么？</button>
-        <button class="chip">我有 TMT 定量表，想做差异分析并出火山图</button>
-        <button class="chip">差异蛋白想做 GO 和 KEGG 富集，出气泡图</button>
-        <button class="chip">测试一下 module-recommendation 这个 skill</button>
-      </div>
-      <div id="status" class="status"></div>
-      <div class="composer">
-        <textarea id="input" placeholder="输入你的问题，Enter 发送，Shift+Enter 换行…"></textarea>
-        <button id="send" class="send">发送</button>
-      </div>
-    </section>
-
-    <section id="catalogView" class="card" style="display:none">
-      <div id="catalogPanel" class="panel">加载中…</div>
-    </section>
-
-    <section id="skillsView" class="card" style="display:none">
-      <div id="skillsPanel" class="panel">加载中…</div>
-    </section>
   </div>
+</header>
 
-  <script src="mock-api.js"></script>
-<script>
-    const API = window.location.origin;
-    const messagesEl = document.getElementById("messages");
-    const inputEl = document.getElementById("input");
-    const sendBtn = document.getElementById("send");
-    const statusEl = document.getElementById("status");
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="container hero-inner">
+    <span class="hero-badge" data-i18n="hero.badge">面向蛋白组 / 修饰组 / 转录组 / 代谢组的科研问答 Agent</span>
+    <h1 data-i18n="hero.title">让生信分析结果<br>更容易被读懂、被复用</h1>
+    <p class="hero-sub" data-i18n="hero.sub">基于知识库检索、模块目录推荐与 Skill 测试框架，回答平台使用与结果解读问题，推荐合适的分析模块，并用真实测试用例验证能力。</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#qa" data-i18n="hero.cta1">开始提问</a>
+      <a class="btn ghost" href="#modules" data-i18n="hero.cta2">浏览 52 个分析模块</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>52</b><span data-i18n="stat.modules">分析模块</span></div>
+      <div class="stat"><b>189</b><span data-i18n="stat.chunks">知识库片段</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat.skills">Skill 测试集</span></div>
+      <div class="stat"><b>31/31</b><span data-i18n="stat.qa">问答评测命中</span></div>
+      <div class="stat"><b>40/40</b><span data-i18n="stat.rec">推荐评测命中</span></div>
+    </div>
+  </div>
+</section>
 
-    const ROUTE_LABEL = { kb_qa: "知识问答", tool_recommend: "模块推荐", skill: "Skill 评测" };
+<section class="section" id="qa">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="qa.eyebrow">KNOWLEDGE QA</span>
+      <h2 data-i18n="qa.title">科研知识问答</h2>
+      <p data-i18n="qa.sub">支持结果解读、平台使用、模块推荐与 Skill 评测四类问题；演示版内置精选 FAQ 与本地推荐逻辑，不调用真实大模型。</p>
+    </div>
+    <div class="qa-grid">
+      <div class="chat-card">
+        <div class="chat-head">
+          <div class="chat-dots"><i></i><i></i><i></i></div>
+          <span data-i18n="qa.chatTitle">生信 Agent 助手</span>
+          <span class="chat-tag" data-i18n="qa.demoTag">静态演示</span>
+        </div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-input-row" autocomplete="off">
+          <input id="chatInput" type="text" data-i18n-ph="qa.placeholder" placeholder="输入问题，例如：Ratio 和 P value 有什么区别？">
+          <button class="btn primary" type="submit" id="sendBtn" data-i18n="qa.send">发送</button>
+        </form>
+      </div>
+      <aside class="qa-side">
+        <h3 data-i18n="qa.samplesTitle">试试这些问题</h3>
+        <div id="sampleQuestions" class="sample-list"></div>
+        <div class="qa-route-card">
+          <h4 data-i18n="qa.routeTitle">Agent 路由规则</h4>
+          <ul>
+            <li><span class="route-dot kb"></span><span data-i18n="qa.route1">知识问答：平台使用、结果解读</span></li>
+            <li><span class="route-dot rec"></span><span data-i18n="qa.route2">模块推荐：按技术类型、输入输出匹配</span></li>
+            <li><span class="route-dot skill"></span><span data-i18n="qa.route3">Skill 评测：展示技能与测试用例</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
 
-    function el(tag, cls, text) {
-      const d = document.createElement(tag);
-      if (cls) d.className = cls;
-      if (text !== undefined) d.textContent = text;
-      return d;
-    }
+<section class="section section-alt" id="modules">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="modules.eyebrow">MODULE CATALOG</span>
+      <h2 data-i18n="modules.title">分析模块目录</h2>
+      <p data-i18n="modules.sub">覆盖初分析、标准分析与 41 个个性化小工具，共 52 个模块；每个模块包含适用技术类型、输入与输出说明。</p>
+    </div>
+    <div class="module-toolbar">
+      <div id="catFilters" class="cat-filters">
+        <button type="button" class="chip active" data-cat="全部" data-i18n="cat.all">全部</button>
+        <button type="button" class="chip" data-cat="初分析" data-i18n="cat.pre">初分析</button>
+        <button type="button" class="chip" data-cat="标准分析" data-i18n="cat.std">标准分析</button>
+        <button type="button" class="chip" data-cat="个性化" data-i18n="cat.custom">个性化</button>
+      </div>
+      <div class="module-search">
+        <input id="moduleSearch" type="search" data-i18n-ph="modules.searchPh" placeholder="搜索模块名称、关键词或技术类型…">
+        <span id="moduleCount" class="module-count"></span>
+      </div>
+    </div>
+    <div id="moduleGrid" class="module-grid"></div>
+    <p id="moduleEmpty" class="empty-tip" hidden data-i18n="modules.empty">没有找到匹配的模块，换个关键词试试。</p>
+  </div>
+</section>
 
-    function addMessage(role, text, extra) {
-      const div = el("div", "msg " + role);
-      if (extra && extra.route) {
-        div.appendChild(el("div", "route-badge", "意图：" + (ROUTE_LABEL[extra.route] || extra.route)));
-      }
-      div.appendChild(document.createTextNode(text));
-      if (extra && extra.recommendations && extra.recommendations.length) {
-        const box = el("div", "recs");
-        extra.recommendations.forEach((r) => {
-          const card = el("div", "rec");
-          card.appendChild(el("b", "", (r.title || r.name || "") + "（" + (r.name || "") + "）"));
-          card.appendChild(document.createElement("br"));
-          card.appendChild(el("small", "", (r.category || "") + " · " + (r.description || "")));
-          if (r.reason) { card.appendChild(document.createElement("br")); card.appendChild(el("small", "", "理由：" + r.reason)); }
-          box.appendChild(card);
-        });
-        div.appendChild(box);
-      }
-      if (extra && extra.skills && extra.skills.length) {
-        const box = el("div", "skills");
-        extra.skills.forEach((s) => {
-          box.appendChild(el("div", "skill", (s.title || s.name) + "（" + s.name + "）· " + (s.status || "") + " · " + (s.description || "")));
-        });
-        div.appendChild(box);
-      }
-      if (extra && extra.citations && extra.citations.length) {
-        const ul = el("ul", "cites");
-        extra.citations.forEach((c) => {
-          ul.appendChild(el("li", "", "依据：" + c.source + (c.section ? " · " + c.section : "")));
-        });
-        div.appendChild(ul);
-      }
-      messagesEl.appendChild(div);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="skills.eyebrow">SKILL EVALUATION</span>
+      <h2 data-i18n="skills.title">Skill 能力与测试</h2>
+      <p data-i18n="skills.sub">把 Agent 能力拆成可测试的 Skill：每个 Skill 有明确的输入输出和一组测试用例，可一键运行并查看通过情况。</p>
+    </div>
+    <div id="skillGrid" class="skill-grid"></div>
+    <div class="eval-summary">
+      <div class="eval-item"><b>16/16</b><span data-i18n="skills.ev1">模块推荐测试通过</span></div>
+      <div class="eval-item"><b>16/16</b><span data-i18n="skills.ev2">结果解读测试通过</span></div>
+      <div class="eval-item"><b>6/6</b><span data-i18n="skills.ev3">差异分析测试通过</span></div>
+      <div class="eval-item"><b>5/5</b><span data-i18n="skills.ev4">后端接口单元测试通过</span></div>
+    </div>
+  </div>
+</section>
 
-    async function send(text) {
-      const question = (text || inputEl.value).trim();
-      if (!question || sendBtn.disabled) return;
-      inputEl.value = "";
-      addMessage("user", question);
-      sendBtn.disabled = true;
-      statusEl.textContent = "正在处理…";
-      try {
-        const resp = await fetch(API + "/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: question }),
-        });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.detail || ("HTTP " + resp.status));
-        addMessage("assistant", data.answer, data);
-        statusEl.textContent = "";
-      } catch (err) {
-        addMessage("assistant", "请求失败：" + err.message + "。请确认后端已启动。");
-        statusEl.textContent = "";
-      } finally {
-        sendBtn.disabled = false;
-      }
-    }
+<section class="section section-alt" id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow" data-i18n="about.eyebrow">ABOUT</span>
+      <h2 data-i18n="about.title">关于这个系统</h2>
+      <p data-i18n="about.p1">本项目以蛋白质组、修饰组等生信分析产品的真实交付场景为背景，搭建了一个轻量级的科研问答与模块推荐 Agent，用于帮助客户与交付人员理解平台使用方式、解读分析结果并选择合适的小工具。</p>
+      <p data-i18n="about.p2">系统采用 FastAPI + Pydantic + BM25 检索 + DeepSeek API 的架构，内置轻量路由、模块目录、Skill 注册表与评测脚本；当前页面是纯前端静态演示，所有回答与推荐均在浏览器本地生成。</p>
+      <div class="about-links">
+        <a class="btn primary" href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener" data-i18n="about.link1">查看源码仓库</a>
+        <a class="btn ghost" href="https://ssunsky.github.io/bio-db-platform-demo/" target="_blank" rel="noopener" data-i18n="about.link2">配套建库平台演示</a>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3 data-i18n="about.stackTitle">技术栈</h3>
+      <ul class="stack-list">
+        <li><span>Backend</span><b>FastAPI · Pydantic v2 · httpx</b></li>
+        <li><span>Retrieval</span><b>jieba · BM25 · Markdown 知识库</b></li>
+        <li><span>LLM</span><b>DeepSeek API（OpenAI 兼容）</b></li>
+        <li><span>Agent</span><b>规则路由 · 模块推荐 · Skill 注册表</b></li>
+        <li><span>Tools</span><b>Python · numpy · pandas</b></li>
+        <li><span>Test</span><b>pytest · 评测脚本</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    sendBtn.addEventListener("click", () => send());
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
-    });
-    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => send(chip.textContent)));
+<footer class="footer">
+  <div class="container footer-inner">
+    <span data-i18n="footer.left">生信 Agent 与科研问答系统 · 静态演示</span>
+    <span><a href="https://github.com/ssunsky/bioagent" target="_blank" rel="noopener">github.com/ssunsky/bioagent</a></span>
+  </div>
+</footer>
 
-    // Tabs
-    const views = { chat: document.getElementById("chatView"), catalog: document.getElementById("catalogView"), skills: document.getElementById("skillsView") };
-    async function loadCatalog() {
-      const panel = document.getElementById("catalogPanel");
-      try {
-        const resp = await fetch(API + "/api/tools/catalog");
-        const data = await resp.json();
-        panel.innerHTML = "";
-        const h = el("div", "", "共 " + data.length + " 个分析模块：");
-        panel.appendChild(h);
-        data.forEach((m) => {
-          const card = el("div", "rec");
-          card.style.marginTop = "8px";
-          card.appendChild(el("b", "", (m.title || m.name) + "（" + m.name + "）"));
-          card.appendChild(document.createElement("br"));
-          card.appendChild(el("small", "", "适用：" + (m.tech_types || []).join(" / ")));
-          card.appendChild(document.createElement("br"));
-          card.appendChild(el("small", "", "输入：" + (m.inputs || []).join("、") + " ｜ 输出：" + (m.outputs || []).join("、")));
-          panel.appendChild(card);
-        });
-      } catch (e) { panel.textContent = "加载失败：" + e.message; }
-    }
-    async function loadSkills() {
-      const panel = document.getElementById("skillsPanel");
-      try {
-        const resp = await fetch(API + "/api/skills");
-        const data = await resp.json();
-        panel.innerHTML = "";
-        data.forEach((s) => {
-          const card = el("div", "skill");
-          card.style.marginTop = "8px";
-          card.appendChild(el("b", "", (s.title || s.name) + "（" + s.name + "）"));
-          card.appendChild(el("small", "", " · " + (s.status || "") + " · " + (s.description || "")));
-          card.appendChild(document.createElement("br"));
-          const btn = el("button", "chip", "运行测试");
-          btn.addEventListener("click", async () => {
-            const r = await fetch(API + "/api/skills/" + encodeURIComponent(s.name) + "/test", { method: "POST" });
-            const d = await r.json();
-            alert((d.title || d.skill) + "：" + d.passed + "/" + d.total + " passed\n" + d.results.map(x => x.name + "：" + x.status).join("\n"));
-          });
-          card.appendChild(btn);
-          panel.appendChild(card);
-        });
-      } catch (e) { panel.textContent = "加载失败：" + e.message; }
-    }
-    document.querySelectorAll(".tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        const mode = tab.dataset.mode;
-        Object.entries(views).forEach(([k, v]) => { v.style.display = k === mode ? "" : "none"; });
-        if (mode === "catalog") loadCatalog();
-        if (mode === "skills") loadSkills();
-      });
-    });
-  </script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
